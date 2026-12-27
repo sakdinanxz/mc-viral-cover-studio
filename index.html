@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MC Viral Cover Studio — 16:9 LINE Seed Template</title>
+  <title>MC Viral Cover Studio v2 — Full Asset Library &amp; Layer Editor</title>
   <style>
     @font-face {
       font-family: "LINESeedTH";
@@ -11,654 +11,1039 @@
       font-weight: 700;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #080C14;
+      --panel: #101726;
+      --card: rgba(255,255,255,0.04);
+      --border: rgba(255,255,255,0.09);
+      --accent: #FFE135;
+      --green: #1BD96A;
+      --red: #FF3B30;
+      --text: #F1F5F9;
+      --muted: #94A3B8;
+    }
     body {
       font-family: "LINESeedTH", system-ui, sans-serif;
-      background: #0B0F17;
-      color: #F1F5F9;
-      min-height: 100vh;
-      display: grid;
-      grid-template-columns: 380px 1fr;
-      overflow: hidden;
-    }
-    aside {
-      background: #111827;
-      border-right: 1px solid rgba(255,255,255,0.08);
+      background: var(--bg);
+      color: var(--text);
       height: 100vh;
-      overflow-y: auto;
-      padding: 18px 16px 32px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
+      display: grid;
+      grid-template-columns: 330px 1fr 310px;
+      grid-template-rows: 54px 1fr;
+      overflow: hidden;
+      user-select: none;
     }
-    h1 {
-      font-size: 20px;
+    header {
+      grid-column: 1 / -1;
+      background: #0D1320;
+      border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      color: #FFE135;
+      padding: 0 18px;
+      gap: 12px;
     }
-    .badge-ver {
-      font-size: 11px;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: rgba(27,217,106,0.16);
-      color: #1BD96A;
-      border: 1px solid rgba(27,217,106,0.35);
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 18px; color: var(--accent); }
+    .pill-v2 {
+      font-size: 11px; padding: 3px 9px; border-radius: 999px;
+      background: rgba(27,217,106,0.16); color: var(--green); border: 1px solid rgba(27,217,106,0.35);
     }
-    .card {
-      background: rgba(255,255,255,0.035);
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 14px;
+    .top-actions { display: flex; align-items: center; gap: 8px; }
+    aside.left, aside.right {
+      background: var(--panel);
+      height: calc(100vh - 54px);
+      overflow-y: auto;
       padding: 12px;
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 10px;
+    }
+    aside.left { border-right: 1px solid var(--border); }
+    aside.right { border-left: 1px solid var(--border); }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      background: #090E18;
+      padding: 4px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+    }
+    .tab-btn {
+      font-family: inherit;
+      font-size: 12px;
+      padding: 7px 4px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .tab-btn.active { background: #1E293B; color: var(--accent); }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
     .card-title {
-      font-size: 13px;
-      color: #94A3B8;
-      letter-spacing: 0.06em;
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.05em;
       text-transform: uppercase;
       display: flex;
       align-items: center;
       justify-content: space-between;
     }
-    .row { display: flex; gap: 8px; align-items: center; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .row { display: flex; gap: 7px; align-items: center; }
     .row > * { flex: 1; }
-    label { font-size: 12px; color: #CBD5E1; display: block; margin-bottom: 3px; }
+    label { font-size: 11.5px; color: #CBD5E1; display: block; margin-bottom: 3px; }
     input[type="text"], select {
       width: 100%;
-      background: #0B1220;
+      background: #090F1C;
       color: #FFFFFF;
       border: 1px solid rgba(255,255,255,0.14);
-      border-radius: 9px;
-      padding: 8px 10px;
+      border-radius: 8px;
+      padding: 7px 9px;
       font-family: inherit;
-      font-size: 14px;
+      font-size: 13px;
       outline: none;
     }
-    input[type="text"]:focus, select:focus { border-color: #FFE135; }
-    input[type="range"] { width: 100%; accent-color: #FFE135; cursor: pointer; }
+    input[type="text"]:focus, select:focus { border-color: var(--accent); }
+    input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
     input[type="color"] {
-      width: 42px; height: 34px; border: none; border-radius: 8px;
-      background: transparent; cursor: pointer; flex: 0 0 42px;
+      width: 38px; height: 32px; border: none; border-radius: 7px;
+      background: transparent; cursor: pointer; flex: 0 0 38px;
     }
     .btn {
       font-family: inherit;
-      font-size: 13px;
-      padding: 8px 12px;
-      border-radius: 10px;
-      border: 1px solid rgba(255,255,255,0.14);
-      background: #1E293B;
+      font-size: 12.5px;
+      padding: 7px 11px;
+      border-radius: 9px;
+      border: 1px solid rgba(255,255,255,0.13);
+      background: #1C2638;
       color: #F8FAFC;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: background 0.12s ease, transform 0.08s ease;
     }
-    .btn:hover { background: #334155; }
+    .btn:hover { background: #29364E; }
+    .btn:active { transform: scale(0.98); }
     .btn-primary {
       background: linear-gradient(135deg, #FFE135, #F59E0B);
       color: #090D16;
       border: none;
-      font-size: 15px;
-      padding: 12px 16px;
+      font-size: 13.5px;
+      padding: 8px 15px;
     }
-    .btn-primary:hover { filter: brightness(1.06); }
-    .btn-green {
-      background: #1BD96A;
-      color: #062312;
-      border: none;
-    }
-    .preset-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-    main {
-      height: 100vh;
+    .btn-danger { background: rgba(255,59,48,0.16); color: #FF6B63; border-color: rgba(255,59,48,0.35); }
+    .btn-danger:hover { background: rgba(255,59,48,0.28); }
+    .asset-tile {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 24px;
-      gap: 14px;
-      position: relative;
-      background: radial-gradient(circle at 50% 40%, #162033 0%, #090D16 70%);
+      gap: 4px;
+      padding: 9px 6px;
+      border-radius: 10px;
+      background: #0D1422;
+      border: 1px solid rgba(255,255,255,0.09);
+      cursor: pointer;
+      color: #E2E8F0;
+      font-size: 11.5px;
+      text-align: center;
+      transition: all 0.12s ease;
     }
-    .canvas-wrap {
-      width: 100%;
-      max-width: 1280px;
-      aspect-ratio: 16 / 9;
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: 0 24px 70px rgba(0,0,0,0.72), 0 0 0 1px rgba(255,255,255,0.12);
-      position: relative;
-      background: #000;
-    }
-    canvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-      cursor: grab;
-    }
-    canvas:active { cursor: grabbing; }
-    .hint {
-      font-size: 13px;
-      color: #94A3B8;
-      display: flex;
-      gap: 16px;
-      align-items: center;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-    .hint b { color: #FFE135; }
+    .asset-tile:hover { border-color: var(--accent); background: #162036; transform: translateY(-1px); }
+    .asset-emoji { font-size: 24px; line-height: 1.1; }
     .drop-zone {
       border: 1.5px dashed rgba(255,225,53,0.45);
-      border-radius: 10px;
-      padding: 10px;
+      border-radius: 9px;
+      padding: 9px;
       text-align: center;
-      font-size: 13px;
+      font-size: 12px;
       color: #CBD5E1;
       cursor: pointer;
       background: rgba(255,225,53,0.04);
     }
-    .drop-zone:hover { background: rgba(255,225,53,0.09); }
-    .toggle { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #CBD5E1; cursor: pointer; }
+    .drop-zone:hover { background: rgba(255,225,53,0.10); }
+
+    main {
+      height: calc(100vh - 54px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      gap: 10px;
+      background: radial-gradient(circle at 50% 42%, #162135 0%, #080C14 74%);
+      overflow: hidden;
+    }
+    .canvas-wrap {
+      width: 100%;
+      max-width: 1120px;
+      aspect-ratio: 16 / 9;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 24px 70px rgba(0,0,0,0.75), 0 0 0 1px rgba(255,255,255,0.14);
+      background: #000;
+    }
+    canvas { width: 100%; height: 100%; display: block; cursor: default; }
+    .hint {
+      font-size: 12.5px;
+      color: var(--muted);
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .hint b { color: var(--accent); }
+
+    .layer-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 7px 9px;
+      border-radius: 8px;
+      background: #0C1322;
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-size: 12.5px;
+    }
+    .layer-item:hover { background: #141E33; }
+    .layer-item.active { border-color: var(--accent); background: rgba(255,225,53,0.08); color: #FFF; }
+    .layer-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
+    .mini-btn {
+      background: rgba(255,255,255,0.08);
+      border: none;
+      color: #CBD5E1;
+      border-radius: 5px;
+      padding: 2px 6px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .mini-btn:hover { background: rgba(255,255,255,0.18); color: #FFF; }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
-  <aside>
-    <h1>
-      <span>MC Cover Studio</span>
-      <span class="badge-ver">16:9 LINE Seed</span>
-    </h1>
-
-    <div class="card">
-      <div class="card-title">แม่แบบสำเร็จรูป (3 Presets)</div>
-      <div class="preset-grid">
-        <button class="btn" onclick="applyPreset('comeback')">1. รอบ 8 ปี</button>
-        <button class="btn" onclick="applyPreset('warden')">2. บอสช็อก</button>
-        <button class="btn" onclick="applyPreset('modrinth')">3. Modrinth</button>
-      </div>
+  <header>
+    <div class="brand">
+      <span>MC Viral Cover Studio</span>
+      <span class="pill-v2">v2.0 · คลังองค์ประกอบปรับได้ทุกชิ้น</span>
     </div>
-
-    <div class="card">
-      <div class="card-title">รูปพื้นหลัง (ตัว Minecraft ของคุณ)</div>
-      <label class="drop-zone" for="bgFile">คลิกอัปโหลด หรือ ลากรูปเกมมาวางที่นี่</label>
-      <input id="bgFile" type="file" accept="image/*" style="display:none" />
-      <div class="row">
-        <div>
-          <label>ซูมตัด HUD (<span id="vZoom">1.16</span>x)</label>
-          <input id="bgZoom" type="range" min="1.0" max="1.8" step="0.02" value="1.16" />
-        </div>
-        <div>
-          <label>เลื่อนซ้าย-ขวา</label>
-          <input id="bgX" type="range" min="-400" max="400" step="5" value="55" />
-        </div>
-      </div>
-      <div class="row">
-        <div>
-          <label>เลื่อนขึ้น-ลง</label>
-          <input id="bgY" type="range" min="-300" max="300" step="5" value="28" />
-        </div>
-        <div>
-          <label>ความสดสี</label>
-          <input id="bgSat" type="range" min="0.8" max="1.6" step="0.02" value="1.24" />
-        </div>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-title">พาดหัว 3D สองสี (LINE Seed)</div>
-      <div class="row">
-        <input id="t1" type="text" value="กลับมาเล่น" placeholder="บรรทัดที่ 1" />
-        <input id="c1" type="color" value="#FFFFFF" />
-      </div>
-      <div class="row">
-        <input id="t2" type="text" value="ในรอบ 8 ปี!!" placeholder="บรรทัดที่ 2" />
-        <input id="c2" type="color" value="#FFE135" />
-      </div>
-      <div class="row">
-        <div>
-          <label>ขนาดบรรทัด 1</label>
-          <input id="s1" type="range" min="70" max="180" value="128" />
-        </div>
-        <div>
-          <label>ขนาดบรรทัด 2</label>
-          <input id="s2" type="range" min="70" max="200" value="162" />
-        </div>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-title">
-        <span>วงเรืองแสง &amp; ลูกศรโค้งขอบขาว</span>
-        <label class="toggle"><input id="showCircle" type="checkbox" checked /> เปิด</label>
-      </div>
-      <div class="row">
-        <div>
-          <label>สีวง</label>
-          <input id="ringColor" type="color" value="#FF2222" />
-        </div>
-        <div>
-          <label>สีลูกศร</label>
-          <input id="arrowColor" type="color" value="#FF2222" />
-        </div>
-        <div>
-          <label>ขนาดวง</label>
-          <input id="ringSize" type="range" min="110" max="380" value="230" />
-        </div>
-      </div>
-      <div class="row">
-        <input id="tagText" type="text" value="ผ้าคลุมเพื่อนลงให้?!" placeholder="ป้ายชี้จุดพีค (เว้นว่างเพื่อซ่อน)" />
-        <input id="tagBg" type="color" value="#FF2222" />
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-title">
-        <span>สติกเกอร์พิกเซล &amp; ป้าย Hook ล่าง</span>
-        <label class="toggle"><input id="showHook" type="checkbox" checked /> ป้ายล่าง</label>
-      </div>
-      <div class="row">
-        <div>
-          <label>สติกเกอร์มุมขวาบน</label>
-          <select id="stickerType">
-            <option value="sword">ดาบเพชรพิกเซล</option>
-            <option value="heart">หัวใจ Minecraft</option>
-            <option value="grass">บล็อกหญ้าพิกเซล</option>
-            <option value="none">ไม่ใส่สติกเกอร์</option>
-          </select>
-        </div>
-      </div>
-      <div class="row">
-        <input id="hookPill" type="text" value="PVP 1.8.9" placeholder="แท็กซ้าย" />
-        <input id="hookPillBg" type="color" value="#FF2D20" />
-      </div>
-      <div class="row">
-        <input id="hookMain" type="text" value="งงไปหมดแล้ว" placeholder="ข้อความหลัก" />
-        <input id="hookAccent" type="text" value="ลืมวิธีคราฟ!!" placeholder="ข้อความสีเหลือง" />
-      </div>
-    </div>
-
-    <button class="btn btn-primary" onclick="exportPNG()">⬇ ดาวน์โหลดปก 1920×1080 PNG</button>
-    <div class="row">
-      <button class="btn" onclick="saveTemplateJSON()">บันทึกค่า JSON</button>
-      <button class="btn" onclick="document.getElementById('loadJson').click()">โหลดค่า JSON</button>
+    <div class="top-actions">
+      <button class="btn" onclick="undo()" title="Ctrl+Z">↩ ย้อนกลับ</button>
+      <button class="btn" onclick="redo()" title="Ctrl+Y">↪ ทำซ้ำ</button>
+      <button class="btn" onclick="saveProjectJSON()">💾 บันทึก JSON</button>
+      <button class="btn" onclick="document.getElementById('loadJson').click()">📂 โหลด JSON</button>
       <input id="loadJson" type="file" accept=".json" style="display:none" />
+      <button class="btn btn-primary" onclick="exportPNG()">⬇ Export 1920×1080 PNG</button>
+    </div>
+  </header>
+
+  <!-- LEFT PANEL: ASSET LIBRARY -->
+  <aside class="left">
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('stickers', this)">สติกเกอร์</button>
+      <button class="tab-btn" onclick="switchTab('shapes', this)">วง/ลูกศร</button>
+      <button class="tab-btn" onclick="switchTab('text', this)">ข้อความ</button>
+      <button class="tab-btn" onclick="switchTab('bg', this)">ฉาก/พรีเซ็ต</button>
+    </div>
+
+    <!-- TAB 1: STICKER LIBRARY -->
+    <div id="tab-stickers" class="tab-pane" style="display:flex;flex-direction:column;gap:10px;">
+      <div class="card">
+        <div class="card-title">คลังสติกเกอร์พิกเซลขอบขาว (คลิกเพื่อเพิ่ม)</div>
+        <div class="grid-3">
+          <div class="asset-tile" onclick="addSticker('sword')"><span class="asset-emoji">⚔️</span>ดาบเพชร</div>
+          <div class="asset-tile" onclick="addSticker('heart')"><span class="asset-emoji">❤️</span>หัวใจเต็ม</div>
+          <div class="asset-tile" onclick="addSticker('halfheart')"><span class="asset-emoji">💔</span>หัวใจครึ่ง</div>
+          <div class="asset-tile" onclick="addSticker('grass')"><span class="asset-emoji">🟩</span>บล็อกหญ้า</div>
+          <div class="asset-tile" onclick="addSticker('diamond')"><span class="asset-emoji">💎</span>เพชร</div>
+          <div class="asset-tile" onclick="addSticker('pickaxe')"><span class="asset-emoji">⛏️</span>พิแอ็กซ์</div>
+          <div class="asset-tile" onclick="addSticker('tnt')"><span class="asset-emoji">🧨</span>TNT</div>
+          <div class="asset-tile" onclick="addSticker('creeper')"><span class="asset-emoji">😈</span>ครีปเปอร์</div>
+          <div class="asset-tile" onclick="addSticker('crown')"><span class="asset-emoji">👑</span>มงกุฎทอง</div>
+          <div class="asset-tile" onclick="addSticker('apple')"><span class="asset-emoji">🍏</span>แอปเปิ้ลทอง</div>
+          <div class="asset-tile" onclick="addSticker('flame')"><span class="asset-emoji">🔥</span>ไฟพิกเซล</div>
+          <div class="asset-tile" onclick="addSticker('bolt')"><span class="asset-emoji">⚡</span>สายฟ้า</div>
+          <div class="asset-tile" onclick="addSticker('qmark')"><span class="asset-emoji">❓</span>??? พิกเซล</div>
+          <div class="asset-tile" onclick="addSticker('modrinth')"><span class="asset-emoji">🟢</span>Modrinth</div>
+          <div class="asset-tile" onclick="document.getElementById('customStickerFile').click()"><span class="asset-emoji">📤</span>รูปตัวเอง</div>
+        </div>
+        <input id="customStickerFile" type="file" accept="image/*" style="display:none" />
+      </div>
+    </div>
+
+    <!-- TAB 2: RINGS & ARROWS -->
+    <div id="tab-shapes" class="tab-pane hidden" style="display:flex;flex-direction:column;gap:10px;">
+      <div class="card">
+        <div class="card-title">คลังวงกลมเรืองแสง (เพิ่มได้ไม่จำกัด)</div>
+        <div class="grid-2">
+          <button class="btn" onclick="addRing('#FF2222')">🔴 วงแดงเรืองแสง</button>
+          <button class="btn" onclick="addRing('#FFE135')">🟡 วงเหลืองเรืองแสง</button>
+          <button class="btn" onclick="addRing('#1BD96A')">🟢 วงเขียว Modrinth</button>
+          <button class="btn" onclick="addRing('#38BDF8')">🔵 วงฟ้าไซเบอร์</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">คลังลูกศรขอบขาว (ดัดโค้งบนภาพได้!)</div>
+        <div class="grid-2">
+          <button class="btn" onclick="addArrow('#FF2222')">↪ ลูกศรโค้งแดง</button>
+          <button class="btn" onclick="addArrow('#FFE135')">↪ ลูกศรโค้งเหลือง</button>
+          <button class="btn" onclick="addArrow('#1BD96A')">↪ ลูกศรโค้งเขียว</button>
+          <button class="btn" onclick="addArrow('#FFFFFF')">↪ ลูกศรโค้งขาว</button>
+        </div>
+        <div style="font-size:11.5px;color:var(--muted);line-height:1.45;">
+          💡 คลิกเลือกลูกศรบนภาพ แล้วลากจุด <b>หาง · จุดดัดโค้ง · หัวลูกศร</b> ได้อิสระทุกทิศทาง!
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: TEXT & BADGES -->
+    <div id="tab-text" class="tab-pane hidden" style="display:flex;flex-direction:column;gap:10px;">
+      <div class="card">
+        <div class="card-title">คลังข้อความ 3D (LINE Seed)</div>
+        <div class="grid-2">
+          <button class="btn" onclick="addText3D('พาดหัวใหม่!!','#FFFFFF',130)">➕ ข้อความ 3D ขาว</button>
+          <button class="btn" onclick="addText3D('ในรอบ 8 ปี!!','#FFE135',150)">➕ ข้อความ 3D เหลือง</button>
+          <button class="btn" onclick="addText3D('ไม่ทันยุคนี้!!','#FF453A',145)">➕ ข้อความ 3D แดง</button>
+          <button class="btn" onclick="addText3D('MODRINTH','#1BD96A',145)">➕ ข้อความ 3D เขียว</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">คลังป้ายชี้จุดพีค &amp; ป้าย Hook ล่าง</div>
+        <div class="grid-2">
+          <button class="btn" onclick="addCallout('ผ้าคลุมเพื่อนลงให้?!','#FF2222')">🏷️ ป้ายแดงขอบขาว</button>
+          <button class="btn" onclick="addCallout('อึดจัด!! ปวดหัวละ','#FFE135')">🏷️ ป้ายเหลืองขอบขาว</button>
+          <button class="btn" onclick="addCallout('ทิ้งเกม = ทิ้งสมอง','#1BD96A')">🏷️ ป้ายเขียวขอบขาว</button>
+          <button class="btn" onclick="addCallout('DAY 100!!','#0F172A')">🏷️ ป้ายดำขอบขาว</button>
+        </div>
+        <button class="btn" onclick="addHookBar()">🎬 เพิ่มป้าย Hook ด้านล่าง</button>
+      </div>
+    </div>
+
+    <!-- TAB 4: BACKGROUND & PRESETS -->
+    <div id="tab-bg" class="tab-pane hidden" style="display:flex;flex-direction:column;gap:10px;">
+      <div class="card">
+        <div class="card-title">แม่แบบสำเร็จรูป (โหลดแล้วแก้ได้ทุกชิ้น)</div>
+        <div class="grid-3">
+          <button class="btn" onclick="loadPreset('comeback')">1. รอบ 8 ปี</button>
+          <button class="btn" onclick="loadPreset('warden')">2. บอสช็อก</button>
+          <button class="btn" onclick="loadPreset('modrinth')">3. Modrinth</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">ภาพฉากหลัง (ตัว Minecraft ของคุณ)</div>
+        <label class="drop-zone" for="bgFile">คลิกอัปโหลด หรือ ลากรูปเกมวางบนจอได้เลย</label>
+        <input id="bgFile" type="file" accept="image/*" style="display:none" />
+        <div>
+          <label>ซูมตัด HUD (<span id="lblZoom">1.16</span>x)</label>
+          <input id="bgZoom" type="range" min="1.0" max="2.0" step="0.02" value="1.16" />
+        </div>
+        <div class="row">
+          <div><label>เลื่อน X</label><input id="bgX" type="range" min="-500" max="500" step="5" value="55" /></div>
+          <div><label>เลื่อน Y</label><input id="bgY" type="range" min="-400" max="400" step="5" value="28" /></div>
+        </div>
+        <div class="row">
+          <div><label>ความสดสี</label><input id="bgSat" type="range" min="0.7" max="1.7" step="0.02" value="1.24" /></div>
+          <div><label>คอนทราสต์</label><input id="bgCon" type="range" min="0.8" max="1.5" step="0.02" value="1.14" /></div>
+        </div>
+        <div>
+          <label>ความมืดขอบ (Vignette)</label>
+          <input id="bgVig" type="range" min="0" max="1" step="0.05" value="0.65" />
+        </div>
+      </div>
     </div>
   </aside>
 
+  <!-- CENTER: INTERACTIVE 16:9 CANVAS -->
   <main>
     <div class="canvas-wrap">
       <canvas id="cv" width="1920" height="1080"></canvas>
     </div>
     <div class="hint">
-      <span>💡 <b>ลากวงเรืองแสง</b> บนภาพเพื่อย้ายจุดชี้ได้ทันที</span>
-      <span>• <b>ลากป้ายข้อความ</b> เพื่อย้ายตำแหน่งป้ายได้</span>
-      <span>• ฟอนต์ <b>LINE Seed</b> + Export 1920×1080 คมกริบ</span>
+      <span>🖱️ <b>คลิกเลือก</b> เพื่อแก้ไขทางขวา</span>
+      <span>• <b>ลากย้าย</b> ได้ทุกชิ้น</span>
+      <span>• ลูกศรลากได้ทั้ง <b>3 จุด (หาง/โค้ง/หัว)</b></span>
+      <span>• กด <b>Delete</b> เพื่อลบชิ้นที่เลือก</span>
     </div>
   </main>
+
+  <!-- RIGHT PANEL: INSPECTOR + LAYERS -->
+  <aside class="right">
+    <div class="card" id="inspectorCard">
+      <div class="card-title">
+        <span id="inspTitle">คุณสมบัติชิ้นที่เลือก</span>
+        <div style="display:flex;gap:4px;">
+          <button class="mini-btn" onclick="duplicateSelected()" title="คัดลอก">📋</button>
+          <button class="mini-btn" onclick="deleteSelected()" title="ลบ" style="color:#FF6B63;">🗑</button>
+        </div>
+      </div>
+      <div id="inspBody" style="display:flex;flex-direction:column;gap:8px;font-size:12.5px;color:var(--muted);">
+        คลิกเลือกข้อความ วงกลม ลูกศร หรือสติกเกอร์บนภาพ เพื่อปรับแต่งรายละเอียดตรงนี้ครับ
+      </div>
+    </div>
+
+    <div class="card" style="flex:1;min-height:180px;">
+      <div class="card-title">
+        <span>เลเยอร์ทั้งหมด (<span id="layerCount">0</span>)</span>
+        <button class="mini-btn" onclick="clearLayers()" style="color:#FF6B63;">ล้างทั้งหมด</button>
+      </div>
+      <div id="layerList" style="display:flex;flex-direction:column;gap:5px;overflow-y:auto;"></div>
+    </div>
+  </aside>
 
   <script>
     const cv = document.getElementById('cv');
     const ctx = cv.getContext('2d');
 
-    const state = {
-      bgSrc: 'presets/f_ice.png',
-      bgImg: null,
-      bgZoom: 1.16, bgX: 55, bgY: 28, bgSat: 1.24,
-      t1: 'กลับมาเล่น', c1: '#FFFFFF', s1: 128,
-      t2: 'ในรอบ 8 ปี!!', c2: '#FFE135', s2: 162,
-      showCircle: true,
-      ringX: 1008, ringY: 645, ringSize: 230, ringColor: '#FF2222',
-      arrowStartX: 475, arrowStartY: 495, arrowColor: '#FF2222',
-      tagText: 'ผ้าคลุมเพื่อนลงให้?!', tagX: 1160, tagY: 475, tagBg: '#FF2222',
-      stickerType: 'sword',
-      showHook: true,
-      hookPill: 'PVP 1.8.9', hookPillBg: '#FF2D20',
-      hookMain: 'งงไปหมดแล้ว', hookAccent: 'ลืมวิธีคราฟ!!'
+    // Pixel Art Library (all drawn crisp with thick white die-cut outline!)
+    const PIXEL_ART = {
+      sword: { size: 16, rects: [[12,1,3,3,'#38BDF8'],[11,2,3,3,'#7DD3FC'],[10,3,3,3,'#38BDF8'],[9,4,3,3,'#0EA5E9'],[8,5,3,3,'#7DD3FC'],[7,6,3,3,'#38BDF8'],[6,7,3,3,'#0EA5E9'],[5,8,3,3,'#38BDF8'],[3,7,2,2,'#0369A1'],[4,8,2,2,'#0284C7'],[6,10,2,2,'#0284C7'],[7,11,2,2,'#0369A1'],[3,10,2,2,'#92400E'],[2,11,2,2,'#B45309'],[1,12,2,2,'#78350F']] },
+      heart: { size: 11, rects: [[1,0,3,1,'#111'],[7,0,3,1,'#111'],[0,1,1,4,'#111'],[10,1,1,4,'#111'],[4,1,3,1,'#111'],[1,1,3,4,'#EF4444'],[7,1,3,4,'#EF4444'],[4,2,3,5,'#DC2626'],[2,2,1,1,'#FCA5A5'],[1,5,9,1,'#DC2626'],[2,6,7,1,'#B91C1C'],[3,7,5,1,'#B91C1C'],[4,8,3,1,'#991B1B'],[5,9,1,1,'#111']] },
+      halfheart: { size: 11, rects: [[1,0,3,1,'#111'],[7,0,3,1,'#111'],[0,1,1,4,'#111'],[10,1,1,4,'#111'],[4,1,3,1,'#111'],[1,1,4,5,'#EF4444'],[2,2,1,1,'#FCA5A5'],[5,2,5,4,'#334155'],[2,6,3,2,'#B91C1C'],[5,6,4,2,'#1E293B'],[4,8,3,1,'#991B1B'],[5,9,1,1,'#111']] },
+      grass: { size: 12, rects: [[0,0,12,12,'#7C4A21'],[0,0,12,3,'#22C55E'],[1,3,2,2,'#16A34A'],[5,3,3,1,'#22C55E'],[9,3,2,2,'#16A34A'],[2,6,2,2,'#5C3415'],[7,7,3,2,'#5C3415'],[4,9,2,2,'#92582B'],[1,1,2,1,'#4ADE80'],[8,1,3,1,'#4ADE80']] },
+      diamond: { size: 12, rects: [[4,1,4,1,'#0284C7'],[2,2,8,2,'#38BDF8'],[1,4,10,4,'#7DD3FC'],[3,3,3,2,'#E0F2FE'],[2,8,8,2,'#0EA5E9'],[4,10,4,1,'#0369A1']] },
+      pickaxe: { size: 14, rects: [[3,1,8,2,'#38BDF8'],[2,2,3,2,'#7DD3FC'],[9,2,3,2,'#0EA5E9'],[1,4,2,2,'#0284C7'],[11,4,2,2,'#0284C7'],[6,3,2,10,'#92400E'],[6,5,1,7,'#B45309']] },
+      tnt: { size: 12, rects: [[0,0,12,12,'#DC2626'],[0,0,12,2,'#991B1B'],[0,10,12,2,'#991B1B'],[0,4,12,4,'#F8FAFC'],[1,5,3,1,'#111'],[2,5,1,2,'#111'],[5,5,1,2,'#111'],[6,5,1,2,'#111'],[8,5,3,1,'#111'],[9,5,1,2,'#111']] },
+      creeper: { size: 12, rects: [[0,0,12,12,'#22C55E'],[1,1,3,2,'#4ADE80'],[8,1,3,2,'#16A34A'],[2,3,2,2,'#111'],[8,3,2,2,'#111'],[4,5,4,3,'#111'],[3,7,2,3,'#111'],[7,7,2,3,'#111']] },
+      crown: { size: 14, rects: [[1,9,12,3,'#F59E0B'],[1,3,2,6,'#FACC15'],[6,2,2,7,'#FACC15'],[11,3,2,6,'#FACC15'],[3,6,3,3,'#FACC15'],[8,6,3,3,'#FACC15'],[2,9,2,2,'#EF4444'],[6,9,2,2,'#38BDF8'],[10,9,2,2,'#22C55E']] },
+      apple: { size: 12, rects: [[5,0,2,2,'#78350F'],[7,1,2,1,'#22C55E'],[2,2,8,2,'#FACC15'],[1,4,10,5,'#F59E0B'],[3,4,2,2,'#FEF08A'],[2,9,8,2,'#D97706'],[4,11,4,1,'#B45309']] },
+      flame: { size: 12, rects: [[5,0,2,2,'#EF4444'],[4,2,4,3,'#F97316'],[2,5,8,5,'#EF4444'],[4,5,4,4,'#FACC15'],[5,7,2,3,'#FEF08A'],[3,10,6,2,'#DC2626']] },
+      bolt: { size: 12, rects: [[6,0,4,2,'#FACC15'],[4,2,5,2,'#FFE135'],[2,4,8,2,'#FFE135'],[5,6,5,2,'#F59E0B'],[3,8,5,2,'#FACC15'],[2,10,3,2,'#FEF08A']] },
+      qmark: { size: 12, rects: [[3,1,6,2,'#FFE135'],[2,2,2,2,'#FFE135'],[8,2,2,3,'#F59E0B'],[5,5,4,2,'#FFE135'],[5,7,2,2,'#F59E0B'],[5,10,2,2,'#FFE135']] },
+      modrinth: { size: 12, rects: [[2,0,8,2,'#1BD96A'],[0,2,12,8,'#1BD96A'],[2,10,8,2,'#1BD96A'],[2,2,8,8,'#091E13'],[3,4,2,5,'#1BD96A'],[5,5,2,2,'#1BD96A'],[7,4,2,5,'#1BD96A']] }
     };
 
-    const PRESETS = {
-      comeback: {
-        bgSrc: 'presets/f_ice.png', bgZoom: 1.16, bgX: 55, bgY: 28, bgSat: 1.24,
-        t1: 'กลับมาเล่น', c1: '#FFFFFF', s1: 128,
-        t2: 'ในรอบ 8 ปี!!', c2: '#FFE135', s2: 162,
-        showCircle: true, ringX: 1008, ringY: 645, ringSize: 230, ringColor: '#FF2222',
-        arrowStartX: 475, arrowStartY: 495, arrowColor: '#FF2222',
-        tagText: 'ผ้าคลุมเพื่อนลงให้?!', tagX: 1155, tagY: 475, tagBg: '#FF2222',
-        stickerType: 'sword', showHook: true,
-        hookPill: 'PVP 1.8.9', hookPillBg: '#FF2D20', hookMain: 'งงไปหมดแล้ว', hookAccent: 'ลืมวิธีคราฟ!!'
-      },
-      warden: {
-        bgSrc: 'presets/f_outro.png', bgZoom: 1.22, bgX: 95, bgY: 20, bgSat: 1.26,
-        t1: 'ตัวอะไรวะ?!', c1: '#FFFFFF', s1: 144,
-        t2: 'ไม่ทันยุคนี้!!', c2: '#FF453A', s2: 150,
-        showCircle: true, ringX: 980, ringY: 810, ringSize: 210, ringColor: '#FF2222',
-        arrowStartX: 420, arrowStartY: 510, arrowColor: '#FF2222',
-        tagText: 'อึดจัด!! ปวดหัวละ', tagX: 1125, tagY: 748, tagBg: '#FFE135',
-        stickerType: 'heart', showHook: true,
-        hookPill: 'รอบ 8 ปี', hookPillBg: '#FFE135', hookMain: 'เจอตัวนี้เข้าไป', hookAccent: 'วิ่งหนีแทบไม่ทัน!'
-      },
-      modrinth: {
-        bgSrc: 'presets/f_cape.png', bgZoom: 1.16, bgX: 95, bgY: 24, bgSat: 1.24,
-        t1: 'MODRINTH', c1: '#1BD96A', s1: 150,
-        t2: 'งงไปหมดแล้ว!!', c2: '#FFFFFF', s2: 132,
-        showCircle: true, ringX: 1065, ringY: 640, ringSize: 280, ringColor: '#FFE135',
-        arrowStartX: 465, arrowStartY: 495, arrowColor: '#1BD96A',
-        tagText: 'ทิ้งเกม = ทิ้งสมอง', tagX: 1230, tagY: 455, tagBg: '#1BD96A',
-        stickerType: 'grass', showHook: true,
-        hookPill: 'NEW ERA', hookPillBg: '#1BD96A', hookMain: 'รื้อฟื้นใหม่หมด', hookAccent: 'พาคนดูมาสอนผม!'
-      }
+    let nextId = 1;
+    let project = {
+      bg: { src: 'presets/f_ice.png', zoom: 1.16, x: 55, y: 28, sat: 1.24, con: 1.14, vig: 0.65 },
+      layers: []
     };
+    let bgImg = null;
+    const imgCache = {};
+    let selectedId = null;
+    let historyStack = [], historyIdx = -1;
+
+    function snapshotHistory() {
+      const snap = JSON.stringify(project);
+      if (historyStack[historyIdx] === snap) return;
+      historyStack = historyStack.slice(0, historyIdx + 1);
+      historyStack.push(snap);
+      if (historyStack.length > 40) historyStack.shift();
+      historyIdx = historyStack.length - 1;
+    }
+    function undo() {
+      if (historyIdx <= 0) return;
+      historyIdx--;
+      project = JSON.parse(historyStack[historyIdx]);
+      syncBgInputs(); loadBg(project.bg.src); refreshUI(); render();
+    }
+    function redo() {
+      if (historyIdx >= historyStack.length - 1) return;
+      historyIdx++;
+      project = JSON.parse(historyStack[historyIdx]);
+      syncBgInputs(); loadBg(project.bg.src); refreshUI(); render();
+    }
 
     function loadBg(src) {
-      const img = new Image();
-      img.onload = () => { state.bgImg = img; render(); };
-      img.src = src;
+      if (!src) { bgImg = null; render(); return; }
+      const im = new Image();
+      im.onload = () => { bgImg = im; render(); };
+      im.src = src;
     }
 
-    function syncInputs() {
-      const ids = ['bgZoom','bgX','bgY','bgSat','t1','c1','s1','t2','c2','s2','ringColor','arrowColor','ringSize','tagText','tagBg','stickerType','hookPill','hookPillBg','hookMain','hookAccent'];
-      ids.forEach(id => { document.getElementById(id).value = state[id]; });
-      document.getElementById('showCircle').checked = state.showCircle;
-      document.getElementById('showHook').checked = state.showHook;
-      document.getElementById('vZoom').textContent = Number(state.bgZoom).toFixed(2);
+    function switchTab(name, btn) {
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.add('hidden'));
+      document.getElementById('tab-' + name).classList.remove('hidden');
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
     }
 
-    function applyPreset(name) {
-      Object.assign(state, PRESETS[name]);
-      syncInputs();
-      loadBg(state.bgSrc);
+    // --- LAYER CREATORS ---
+    function pushLayer(layer) {
+      layer.id = 'L' + (nextId++);
+      project.layers.push(layer);
+      selectedId = layer.id;
+      snapshotHistory();
+      refreshUI();
+      render();
+    }
+    function addSticker(kind) {
+      pushLayer({ type: 'sticker', kind, x: 1680, y: 160, size: 160, rot: 12, outline: true, name: 'สติกเกอร์ ' + kind });
+    }
+    function addRing(color) {
+      pushLayer({ type: 'ring', x: 1000, y: 620, rx: 115, ry: 125, color, thickness: 13, glow: 38, name: 'วงเรืองแสง' });
+    }
+    function addArrow(color) {
+      pushLayer({ type: 'arrow', sx: 480, sy: 495, cx: 680, cy: 675, ex: 875, ey: 626, color, width: 20, name: 'ลูกศรโค้งขอบขาว' });
+    }
+    function addText3D(text, color, size) {
+      pushLayer({ type: 'text3d', text, x: 80, y: 120, size, color, rot: -2.5, depth: 18, name: text });
+    }
+    function addCallout(text, bg) {
+      pushLayer({ type: 'callout', text, x: 1140, y: 470, size: 38, bg, rot: 3.5, name: text });
+    }
+    function addHookBar() {
+      pushLayer({ type: 'hook', pill: 'PVP 1.8.9', pillBg: '#FF2D20', main: 'งงไปหมดแล้ว', accent: 'ลืมวิธีคราฟ!!', x: 68, y: 944, rot: -1.5, name: 'ป้าย Hook ล่าง' });
     }
 
-    function hexLuminance(hex) {
-      const c = hex.replace('#','');
-      const r = parseInt(c.substr(0,2),16), g = parseInt(c.substr(2,2),16), b = parseInt(c.substr(4,2),16);
-      return (0.299*r + 0.587*g + 0.114*b) / 255;
+    function getSelected() { return project.layers.find(l => l.id === selectedId) || null; }
+
+    function deleteSelected() {
+      if (!selectedId) return;
+      project.layers = project.layers.filter(l => l.id !== selectedId);
+      selectedId = null;
+      snapshotHistory(); refreshUI(); render();
+    }
+    function duplicateSelected() {
+      const sel = getSelected();
+      if (!sel) return;
+      const copy = JSON.parse(JSON.stringify(sel));
+      if ('x' in copy) { copy.x += 36; copy.y += 36; }
+      if (copy.type === 'arrow') { copy.sx += 36; copy.sy += 36; copy.cx += 36; copy.cy += 36; copy.ex += 36; copy.ey += 36; }
+      pushLayer(copy);
+    }
+    function moveLayer(id, delta) {
+      const idx = project.layers.findIndex(l => l.id === id);
+      const ni = idx + delta;
+      if (idx < 0 || ni < 0 || ni >= project.layers.length) return;
+      const [item] = project.layers.splice(idx, 1);
+      project.layers.splice(ni, 0, item);
+      snapshotHistory(); refreshUI(); render();
+    }
+    function clearLayers() {
+      if (!confirm('ล้างองค์ประกอบทั้งหมดบนภาพใช่ไหม?')) return;
+      project.layers = []; selectedId = null;
+      snapshotHistory(); refreshUI(); render();
     }
 
-    function draw3DText(text, x, y, size, color) {
-      if (!text) return;
-      ctx.save();
-      ctx.font = `700 ${size}px "LINESeedTH", sans-serif`;
-      ctx.textBaseline = 'top';
-      ctx.lineJoin = 'round';
-      // 3D extruded shadow layers
-      for (let d = 18; d >= 4; d -= 2) {
-        ctx.fillStyle = d > 10 ? '#070A10' : '#111827';
-        ctx.strokeStyle = '#070A10';
-        ctx.lineWidth = 24;
-        ctx.strokeText(text, x, y + d);
-        ctx.fillText(text, x, y + d);
+    // --- PRESETS ---
+    function loadPreset(name) {
+      if (name === 'comeback') {
+        project = {
+          bg: { src: 'presets/f_ice.png', zoom: 1.16, x: 55, y: 28, sat: 1.24, con: 1.14, vig: 0.65 },
+          layers: [
+            { id: 'L1', type: 'text3d', text: 'กลับมาเล่น', x: 68, y: 68, size: 128, color: '#FFFFFF', rot: -2.5, depth: 18, name: 'กลับมาเล่น' },
+            { id: 'L2', type: 'text3d', text: 'ในรอบ 8 ปี!!', x: 68, y: 202, size: 162, color: '#FFE135', rot: -2.5, depth: 18, name: 'ในรอบ 8 ปี!!' },
+            { id: 'L3', type: 'ring', x: 1008, y: 645, rx: 108, ry: 122, color: '#FF2222', thickness: 13, glow: 38, name: 'วงแดงผ้าคลุม' },
+            { id: 'L4', type: 'arrow', sx: 480, sy: 495, cx: 675, cy: 675, ex: 882, ey: 630, color: '#FF2222', width: 20, name: 'ลูกศรชี้ผ้าคลุม' },
+            { id: 'L5', type: 'callout', text: 'ผ้าคลุมเพื่อนลงให้?!', x: 1150, y: 475, size: 38, bg: '#FF2222', rot: 4, name: 'ผ้าคลุมเพื่อนลงให้?!' },
+            { id: 'L6', type: 'sticker', kind: 'sword', x: 1750, y: 145, size: 165, rot: 12, outline: true, name: 'สติกเกอร์ sword' },
+            { id: 'L7', type: 'hook', pill: 'PVP 1.8.9', pillBg: '#FF2D20', main: 'งงไปหมดแล้ว', accent: 'ลืมวิธีคราฟ!!', x: 68, y: 944, rot: -1.5, name: 'ป้าย Hook ล่าง' }
+          ]
+        };
+      } else if (name === 'warden') {
+        project = {
+          bg: { src: 'presets/f_outro.png', zoom: 1.22, x: 95, y: 20, sat: 1.26, con: 1.15, vig: 0.72 },
+          layers: [
+            { id: 'L1', type: 'text3d', text: 'ตัวอะไรวะ?!', x: 64, y: 64, size: 144, color: '#FFFFFF', rot: -2.5, depth: 18, name: 'ตัวอะไรวะ?!' },
+            { id: 'L2', type: 'text3d', text: 'ไม่ทันยุคนี้!!', x: 64, y: 210, size: 150, color: '#FF453A', rot: -2.5, depth: 18, name: 'ไม่ทันยุคนี้!!' },
+            { id: 'L3', type: 'ring', x: 980, y: 810, rx: 105, ry: 105, color: '#FF2222', thickness: 13, glow: 40, name: 'วงแดง Warden' },
+            { id: 'L4', type: 'arrow', sx: 420, sy: 510, cx: 525, cy: 790, ex: 855, ey: 800, color: '#FF2222', width: 20, name: 'ลูกศรชี้ Warden' },
+            { id: 'L5', type: 'callout', text: 'อึดจัด!! ปวดหัวละ', x: 1120, y: 745, size: 38, bg: '#FFE135', rot: -3, name: 'อึดจัด!! ปวดหัวละ' },
+            { id: 'L6', type: 'sticker', kind: 'heart', x: 1755, y: 145, size: 155, rot: 10, outline: true, name: 'สติกเกอร์ heart' },
+            { id: 'L7', type: 'hook', pill: 'รอบ 8 ปี', pillBg: '#FFE135', main: 'เจอตัวนี้เข้าไป', accent: 'วิ่งหนีแทบไม่ทัน!', x: 68, y: 944, rot: -1.5, name: 'ป้าย Hook ล่าง' }
+          ]
+        };
+      } else {
+        project = {
+          bg: { src: 'presets/f_cape.png', zoom: 1.16, x: 95, y: 24, sat: 1.24, con: 1.14, vig: 0.65 },
+          layers: [
+            { id: 'L1', type: 'text3d', text: 'MODRINTH', x: 68, y: 66, size: 150, color: '#1BD96A', rot: -2, depth: 18, name: 'MODRINTH' },
+            { id: 'L2', type: 'text3d', text: 'งงไปหมดแล้ว!!', x: 68, y: 218, size: 132, color: '#FFFFFF', rot: -2, depth: 18, name: 'งงไปหมดแล้ว!!' },
+            { id: 'L3', type: 'ring', x: 1065, y: 640, rx: 130, ry: 160, color: '#FFE135', thickness: 13, glow: 40, name: 'วงเหลืองตัวละคร' },
+            { id: 'L4', type: 'arrow', sx: 465, sy: 495, cx: 655, cy: 685, ex: 915, ey: 628, color: '#1BD96A', width: 20, name: 'ลูกศรเขียว' },
+            { id: 'L5', type: 'callout', text: 'ทิ้งเกม = ทิ้งสมอง', x: 1230, y: 455, size: 38, bg: '#1BD96A', rot: 3, name: 'ทิ้งเกม = ทิ้งสมอง' },
+            { id: 'L6', type: 'sticker', kind: 'grass', x: 1755, y: 145, size: 150, rot: -10, outline: true, name: 'สติกเกอร์ grass' },
+            { id: 'L7', type: 'hook', pill: 'NEW ERA', pillBg: '#1BD96A', main: 'รื้อฟื้นใหม่หมด', accent: 'พาคนดูมาสอนผม!', x: 68, y: 944, rot: -1.5, name: 'ป้าย Hook ล่าง' }
+          ]
+        };
       }
-      // Crisp outer stroke + fill
-      ctx.shadowColor = 'rgba(0,0,0,0.75)';
-      ctx.shadowBlur = 28;
-      ctx.shadowOffsetY = 18;
-      ctx.strokeStyle = '#0A0D14';
-      ctx.lineWidth = 22;
-      ctx.strokeText(text, x, y);
-      ctx.shadowColor = 'transparent';
-      ctx.fillStyle = color;
-      ctx.fillText(text, x, y);
-      ctx.restore();
+      nextId = 20;
+      selectedId = 'L3';
+      syncBgInputs();
+      loadBg(project.bg.src);
+      snapshotHistory();
+      refreshUI();
+      render();
     }
 
-    function drawSticker(type) {
-      if (type === 'none') return;
-      const maps = {
-        sword: [
-          [12,1,3,3,'#38BDF8'],[11,2,3,3,'#7DD3FC'],[10,3,3,3,'#38BDF8'],[9,4,3,3,'#0EA5E9'],
-          [8,5,3,3,'#7DD3FC'],[7,6,3,3,'#38BDF8'],[6,7,3,3,'#0EA5E9'],[5,8,3,3,'#38BDF8'],
-          [3,7,2,2,'#0369A1'],[4,8,2,2,'#0284C7'],[6,10,2,2,'#0284C7'],[7,11,2,2,'#0369A1'],
-          [3,10,2,2,'#92400E'],[2,11,2,2,'#B45309'],[1,12,2,2,'#78350F']
-        ],
-        heart: [
-          [1,0,3,1,'#111'],[7,0,3,1,'#111'],[0,1,1,4,'#111'],[10,1,1,4,'#111'],[4,1,3,1,'#111'],
-          [1,1,3,4,'#EF4444'],[7,1,3,4,'#EF4444'],[4,2,3,5,'#DC2626'],[2,2,1,1,'#FCA5A5'],
-          [1,5,9,1,'#DC2626'],[2,6,7,1,'#B91C1C'],[3,7,5,1,'#B91C1C'],[4,8,3,1,'#991B1B'],[5,9,1,1,'#111']
-        ],
-        grass: [
-          [0,0,12,12,'#7C4A21'],[0,0,12,3,'#22C55E'],[1,3,2,2,'#16A34A'],[5,3,3,1,'#22C55E'],
-          [9,3,2,2,'#16A34A'],[2,6,2,2,'#5C3415'],[7,7,3,2,'#5C3415'],[4,9,2,2,'#92582B'],
-          [1,1,2,1,'#4ADE80'],[8,1,3,1,'#4ADE80']
-        ]
-      };
-      const px = type === 'sword' ? 10 : 12;
-      ctx.save();
-      ctx.translate(1760, 145);
-      ctx.rotate(type === 'grass' ? -0.17 : 0.18);
-      ctx.translate(-80, -80);
-      // White die-cut border
-      ctx.shadowColor = 'rgba(0,0,0,0.6)';
-      ctx.shadowBlur = 18;
-      ctx.shadowOffsetY = 12;
-      ctx.fillStyle = '#FFFFFF';
-      maps[type].forEach(([x,y,w,h]) => {
-        ctx.fillRect(x*px - 7, y*px - 7, w*px + 14, h*px + 14);
-      });
-      ctx.shadowColor = 'transparent';
-      maps[type].forEach(([x,y,w,h,c]) => {
-        ctx.fillStyle = c;
-        ctx.fillRect(x*px, y*px, w*px, h*px);
-      });
-      ctx.restore();
+    // --- DRAWING HELPERS ---
+    function hexLum(hex) {
+      const c = (hex || '#000').replace('#','');
+      if (c.length < 6) return 0;
+      return (0.299*parseInt(c.substr(0,2),16) + 0.587*parseInt(c.substr(2,2),16) + 0.114*parseInt(c.substr(4,2),16)) / 255;
     }
-
     function roundRect(x, y, w, h, r) {
       ctx.beginPath();
-      ctx.moveTo(x+r, y);
-      ctx.arcTo(x+w, y, x+w, y+h, r);
-      ctx.arcTo(x+w, y+h, x, y+h, r);
-      ctx.arcTo(x, y+h, x, y, r);
-      ctx.arcTo(x, y, x+w, y, r);
-      ctx.closePath();
+      ctx.moveTo(x+r, y); ctx.arcTo(x+w, y, x+w, y+h, r);
+      ctx.arcTo(x+w, y+h, x, y+h, r); ctx.arcTo(x, y+h, x, y, r);
+      ctx.arcTo(x, y, x+w, y, r); ctx.closePath();
     }
 
-    function render() {
-      ctx.clearRect(0, 0, 1920, 1080);
-
-      // 1. Background with HUD-free zoom & color pop
-      if (state.bgImg) {
-        ctx.save();
-        ctx.filter = `contrast(1.14) saturate(${state.bgSat}) brightness(1.03)`;
-        const img = state.bgImg;
-        const baseScale = Math.max(1920 / img.width, 1080 / img.height);
-        const w = img.width * baseScale * state.bgZoom;
-        const h = img.height * baseScale * state.bgZoom;
-        const x = (1920 - w) / 2 + Number(state.bgX);
-        const y = (1080 - h) / 2 + Number(state.bgY) - 20;
-        ctx.drawImage(img, x, y, w, h);
-        ctx.restore();
-      } else {
-        ctx.fillStyle = '#0F172A';
-        ctx.fillRect(0, 0, 1920, 1080);
+    function measureLayerBox(l) {
+      if (l.type === 'text3d') {
+        ctx.font = `700 ${l.size}px "LINESeedTH", sans-serif`;
+        const w = Math.max(80, ctx.measureText(l.text || ' ').width);
+        return { x: l.x, y: l.y, w, h: l.size * 1.12 };
       }
-
-      // 2. Vignette & text-side scrim
-      const gLeft = ctx.createLinearGradient(0, 0, 1300, 0);
-      gLeft.addColorStop(0, 'rgba(6,10,18,0.62)');
-      gLeft.addColorStop(0.55, 'rgba(6,10,18,0.16)');
-      gLeft.addColorStop(1, 'rgba(6,10,18,0)');
-      ctx.fillStyle = gLeft;
-      ctx.fillRect(0, 0, 1920, 1080);
-
-      const gBot = ctx.createLinearGradient(0, 740, 0, 1080);
-      gBot.addColorStop(0, 'rgba(5,8,15,0)');
-      gBot.addColorStop(1, 'rgba(5,8,15,0.72)');
-      ctx.fillStyle = gBot;
-      ctx.fillRect(0, 0, 1920, 1080);
-
-      // 3. Headline 3D Two-Tone (LINE Seed)
-      ctx.save();
-      ctx.translate(68, 68);
-      ctx.rotate(-0.04);
-      draw3DText(state.t1, 0, 0, Number(state.s1), state.c1);
-      draw3DText(state.t2, 0, Number(state.s1) * 1.02, Number(state.s2), state.c2);
-      ctx.restore();
-
-      // 4. Glowing Ring + Curved White-Outlined Arrow
-      if (state.showCircle) {
-        const rx = state.ringX, ry = state.ringY, rad = Number(state.ringSize) / 2;
-        ctx.save();
-        ctx.beginPath();
-        ctx.arc(rx, ry, rad, 0, Math.PI * 2);
-        ctx.lineWidth = 22;
-        ctx.strokeStyle = 'rgba(255,255,255,0.92)';
-        ctx.shadowColor = state.ringColor;
-        ctx.shadowBlur = 38;
-        ctx.stroke();
-
-        ctx.beginPath();
-        ctx.arc(rx, ry, rad, 0, Math.PI * 2);
-        ctx.lineWidth = 13;
-        ctx.strokeStyle = state.ringColor;
-        ctx.stroke();
-        ctx.restore();
-
-        // Curved arrow from left-mid to ring edge
-        const sx = state.arrowStartX, sy = state.arrowStartY;
-        const ex = rx - rad - 18, ey = ry - 8;
-        const cx = (sx + ex) / 2, cy = Math.max(sy, ey) + 125;
-        const ang = Math.atan2(ey - cy, ex - cx);
-
-        ctx.save();
-        ctx.lineCap = 'round';
-        ctx.lineJoin = 'round';
-        ctx.shadowColor = 'rgba(0,0,0,0.72)';
-        ctx.shadowBlur = 16;
-        ctx.shadowOffsetY = 10;
-
-        // White outer arrow
-        ctx.beginPath();
-        ctx.moveTo(sx, sy);
-        ctx.quadraticCurveTo(cx, cy, ex - Math.cos(ang)*16, ey - Math.sin(ang)*16);
-        ctx.strokeStyle = '#FFFFFF';
-        ctx.lineWidth = 34;
-        ctx.stroke();
-
-        // Arrowhead white
-        ctx.beginPath();
-        ctx.moveTo(ex + Math.cos(ang)*10, ey + Math.sin(ang)*10);
-        ctx.lineTo(ex - Math.cos(ang - 0.62)*64, ey - Math.sin(ang - 0.62)*64);
-        ctx.lineTo(ex - Math.cos(ang + 0.62)*64, ey - Math.sin(ang + 0.62)*64);
-        ctx.closePath();
-        ctx.fillStyle = '#FFFFFF';
-        ctx.strokeStyle = '#FFFFFF';
-        ctx.lineWidth = 14;
-        ctx.stroke();
-        ctx.fill();
-
-        // Inner colored arrow
-        ctx.shadowColor = 'transparent';
-        ctx.beginPath();
-        ctx.moveTo(sx, sy);
-        ctx.quadraticCurveTo(cx, cy, ex - Math.cos(ang)*18, ey - Math.sin(ang)*18);
-        ctx.strokeStyle = state.arrowColor;
-        ctx.lineWidth = 20;
-        ctx.stroke();
-
-        ctx.beginPath();
-        ctx.moveTo(ex + Math.cos(ang)*8, ey + Math.sin(ang)*8);
-        ctx.lineTo(ex - Math.cos(ang - 0.60)*56, ey - Math.sin(ang - 0.60)*56);
-        ctx.lineTo(ex - Math.cos(ang + 0.60)*56, ey - Math.sin(ang + 0.60)*56);
-        ctx.closePath();
-        ctx.fillStyle = state.arrowColor;
-        ctx.fill();
-        ctx.restore();
+      if (l.type === 'ring') return { x: l.x - l.rx, y: l.y - l.ry, w: l.rx*2, h: l.ry*2 };
+      if (l.type === 'sticker' || l.type === 'customSticker') {
+        return { x: l.x - l.size/2, y: l.y - l.size/2, w: l.size, h: l.size };
       }
-
-      // 5. Callout Tag
-      if (state.tagText.trim()) {
-        ctx.save();
-        ctx.font = '700 38px "LINESeedTH", sans-serif';
-        const tw = ctx.measureText(state.tagText).width;
-        const pw = tw + 56, ph = 70;
-        ctx.translate(state.tagX, state.tagY);
-        ctx.rotate(0.05);
-        ctx.shadowColor = 'rgba(0,0,0,0.65)';
-        ctx.shadowBlur = 24;
-        ctx.shadowOffsetY = 12;
-        roundRect(0, 0, pw, ph, 16);
-        ctx.fillStyle = state.tagBg;
-        ctx.fill();
-        ctx.lineWidth = 5;
-        ctx.strokeStyle = '#FFFFFF';
-        ctx.stroke();
-        ctx.shadowColor = 'transparent';
-        ctx.fillStyle = hexLuminance(state.tagBg) > 0.62 ? '#0B0F17' : '#FFFFFF';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(state.tagText, 28, ph / 2 + 2);
-        ctx.restore();
+      if (l.type === 'callout') {
+        ctx.font = `700 ${l.size}px "LINESeedTH", sans-serif`;
+        const w = ctx.measureText(l.text || ' ').width + 56;
+        return { x: l.x, y: l.y, w, h: l.size * 1.85 };
       }
-
-      // 6. Pixel Sticker
-      drawSticker(state.stickerType);
-
-      // 7. Bottom Hook Banner
-      if (state.showHook) {
-        ctx.save();
-        ctx.translate(68, 944);
-        ctx.rotate(-0.025);
+      if (l.type === 'hook') {
         ctx.font = '700 32px "LINESeedTH", sans-serif';
-        const pillW = state.hookPill ? ctx.measureText(state.hookPill).width + 42 : 0;
+        const pillW = l.pill ? ctx.measureText(l.pill).width + 42 : 0;
         ctx.font = '700 46px "LINESeedTH", sans-serif';
-        const mainW = ctx.measureText(state.hookMain + ' ').width;
-        const accW = ctx.measureText(state.hookAccent).width;
-        const totalW = 76 + (pillW ? pillW + 22 : 0) + mainW + accW;
-        const totalH = 92;
+        const w = 76 + (pillW ? pillW + 22 : 0) + ctx.measureText((l.main||'') + ' ' + (l.accent||'')).width;
+        return { x: l.x, y: l.y, w, h: 92 };
+      }
+      if (l.type === 'arrow') {
+        const xs = [l.sx, l.cx, l.ex], ys = [l.sy, l.cy, l.ey];
+        const minX = Math.min(...xs)-35, minY = Math.min(...ys)-35;
+        return { x: minX, y: minY, w: Math.max(...xs)-minX+35, h: Math.max(...ys)-minY+35 };
+      }
+      return { x: 0, y: 0, w: 100, h: 100 };
+    }
 
+    function drawLayer(l) {
+      ctx.save();
+      if (l.type === 'text3d') {
+        ctx.translate(l.x, l.y);
+        ctx.rotate((l.rot || 0) * Math.PI / 180);
+        ctx.font = `700 ${l.size}px "LINESeedTH", sans-serif`;
+        ctx.textBaseline = 'top';
+        ctx.lineJoin = 'round';
+        const depth = Number(l.depth || 18);
+        for (let d = depth; d >= 4; d -= 2) {
+          ctx.fillStyle = d > depth * 0.5 ? '#070A10' : '#111827';
+          ctx.strokeStyle = '#070A10';
+          ctx.lineWidth = Math.max(14, l.size * 0.16);
+          ctx.strokeText(l.text, 0, d);
+          ctx.fillText(l.text, 0, d);
+        }
         ctx.shadowColor = 'rgba(0,0,0,0.75)';
-        ctx.shadowBlur = 32;
-        ctx.shadowOffsetY = 14;
-        roundRect(0, 0, totalW, totalH, 22);
-        ctx.fillStyle = '#0D1321';
-        ctx.fill();
-        ctx.lineWidth = 6;
-        ctx.strokeStyle = '#FFFFFF';
-        ctx.stroke();
+        ctx.shadowBlur = 26; ctx.shadowOffsetY = 16;
+        ctx.strokeStyle = '#0A0D14';
+        ctx.lineWidth = Math.max(12, l.size * 0.15);
+        ctx.strokeText(l.text, 0, 0);
         ctx.shadowColor = 'transparent';
+        ctx.fillStyle = l.color;
+        ctx.fillText(l.text, 0, 0);
+      }
+      else if (l.type === 'ring') {
+        ctx.beginPath();
+        ctx.ellipse(l.x, l.y, l.rx, l.ry, 0, 0, Math.PI * 2);
+        ctx.lineWidth = Number(l.thickness) + 9;
+        ctx.strokeStyle = 'rgba(255,255,255,0.94)';
+        ctx.shadowColor = l.color;
+        ctx.shadowBlur = Number(l.glow);
+        ctx.stroke();
 
-        let curX = 36;
+        ctx.beginPath();
+        ctx.ellipse(l.x, l.y, l.rx, l.ry, 0, 0, Math.PI * 2);
+        ctx.lineWidth = Number(l.thickness);
+        ctx.strokeStyle = l.color;
+        ctx.stroke();
+      }
+      else if (l.type === 'arrow') {
+        const ang = Math.atan2(l.ey - l.cy, l.ex - l.cx);
+        const w = Number(l.width || 20);
+        ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        ctx.shadowColor = 'rgba(0,0,0,0.72)'; ctx.shadowBlur = 16; ctx.shadowOffsetY = 10;
+
+        // White outer
+        ctx.beginPath();
+        ctx.moveTo(l.sx, l.sy);
+        ctx.quadraticCurveTo(l.cx, l.cy, l.ex - Math.cos(ang)*16, l.ey - Math.sin(ang)*16);
+        ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = w + 14; ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(l.ex + Math.cos(ang)*10, l.ey + Math.sin(ang)*10);
+        ctx.lineTo(l.ex - Math.cos(ang - 0.62)*(w*3.1), l.ey - Math.sin(ang - 0.62)*(w*3.1));
+        ctx.lineTo(l.ex - Math.cos(ang + 0.62)*(w*3.1), l.ey - Math.sin(ang + 0.62)*(w*3.1));
+        ctx.closePath();
+        ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 14;
+        ctx.stroke(); ctx.fill();
+
+        // Colored inner
+        ctx.shadowColor = 'transparent';
+        ctx.beginPath();
+        ctx.moveTo(l.sx, l.sy);
+        ctx.quadraticCurveTo(l.cx, l.cy, l.ex - Math.cos(ang)*18, l.ey - Math.sin(ang)*18);
+        ctx.strokeStyle = l.color; ctx.lineWidth = w; ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(l.ex + Math.cos(ang)*8, l.ey + Math.sin(ang)*8);
+        ctx.lineTo(l.ex - Math.cos(ang - 0.60)*(w*2.75), l.ey - Math.sin(ang - 0.60)*(w*2.75));
+        ctx.lineTo(l.ex - Math.cos(ang + 0.60)*(w*2.75), l.ey - Math.sin(ang + 0.60)*(w*2.75));
+        ctx.closePath();
+        ctx.fillStyle = l.color; ctx.fill();
+      }
+      else if (l.type === 'sticker') {
+        const art = PIXEL_ART[l.kind];
+        if (art) {
+          const px = l.size / art.size;
+          ctx.translate(l.x, l.y);
+          ctx.rotate((l.rot || 0) * Math.PI / 180);
+          ctx.translate(-l.size/2, -l.size/2);
+          if (l.outline) {
+            ctx.shadowColor = 'rgba(0,0,0,0.65)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 12;
+            ctx.fillStyle = '#FFFFFF';
+            art.rects.forEach(([x,y,w,h]) => ctx.fillRect(x*px - 7, y*px - 7, w*px + 14, h*px + 14));
+          }
+          ctx.shadowColor = 'transparent';
+          art.rects.forEach(([x,y,w,h,c]) => { ctx.fillStyle = c; ctx.fillRect(x*px, y*px, w*px, h*px); });
+        }
+      }
+      else if (l.type === 'customSticker') {
+        const im = imgCache[l.src];
+        if (im) {
+          ctx.translate(l.x, l.y);
+          ctx.rotate((l.rot || 0) * Math.PI / 180);
+          const ratio = im.width / im.height;
+          const w = ratio >= 1 ? l.size : l.size * ratio;
+          const h = ratio >= 1 ? l.size / ratio : l.size;
+          if (l.outline) {
+            ctx.filter = 'drop-shadow(6px 0 0 #FFF) drop-shadow(-6px 0 0 #FFF) drop-shadow(0 6px 0 #FFF) drop-shadow(0 -6px 0 #FFF) drop-shadow(0 14px 20px rgba(0,0,0,0.65))';
+          }
+          ctx.drawImage(im, -w/2, -h/2, w, h);
+        }
+      }
+      else if (l.type === 'callout') {
+        ctx.font = `700 ${l.size}px "LINESeedTH", sans-serif`;
+        const tw = ctx.measureText(l.text || ' ').width;
+        const pw = tw + 56, ph = l.size * 1.85;
+        ctx.translate(l.x, l.y);
+        ctx.rotate((l.rot || 0) * Math.PI / 180);
+        ctx.shadowColor = 'rgba(0,0,0,0.65)'; ctx.shadowBlur = 24; ctx.shadowOffsetY = 12;
+        roundRect(0, 0, pw, ph, 16);
+        ctx.fillStyle = l.bg; ctx.fill();
+        ctx.lineWidth = 5; ctx.strokeStyle = '#FFFFFF'; ctx.stroke();
+        ctx.shadowColor = 'transparent';
+        ctx.fillStyle = hexLum(l.bg) > 0.62 ? '#0B0F17' : '#FFFFFF';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(l.text, 28, ph / 2 + 2);
+      }
+      else if (l.type === 'hook') {
+        ctx.translate(l.x, l.y);
+        ctx.rotate((l.rot || 0) * Math.PI / 180);
+        ctx.font = '700 32px "LINESeedTH", sans-serif';
+        const pillW = l.pill ? ctx.measureText(l.pill).width + 42 : 0;
+        ctx.font = '700 46px "LINESeedTH", sans-serif';
+        const mainW = ctx.measureText((l.main||'') + ' ').width;
+        const accW = ctx.measureText(l.accent||'').width;
+        const totalW = 76 + (pillW ? pillW + 22 : 0) + mainW + accW;
+        ctx.shadowColor = 'rgba(0,0,0,0.75)'; ctx.shadowBlur = 32; ctx.shadowOffsetY = 14;
+        roundRect(0, 0, totalW, 92, 22);
+        ctx.fillStyle = '#0D1321'; ctx.fill();
+        ctx.lineWidth = 6; ctx.strokeStyle = '#FFFFFF'; ctx.stroke();
+        ctx.shadowColor = 'transparent';
+        let cx = 36;
         if (pillW) {
-          roundRect(curX, 18, pillW, 56, 12);
-          ctx.fillStyle = state.hookPillBg;
-          ctx.fill();
+          roundRect(cx, 18, pillW, 56, 12);
+          ctx.fillStyle = l.pillBg; ctx.fill();
           ctx.font = '700 32px "LINESeedTH", sans-serif';
-          ctx.fillStyle = hexLuminance(state.hookPillBg) > 0.62 ? '#090D16' : '#FFFFFF';
+          ctx.fillStyle = hexLum(l.pillBg) > 0.62 ? '#090D16' : '#FFFFFF';
           ctx.textBaseline = 'middle';
-          ctx.fillText(state.hookPill, curX + 21, 47);
-          curX += pillW + 22;
+          ctx.fillText(l.pill, cx + 21, 47);
+          cx += pillW + 22;
         }
         ctx.font = '700 46px "LINESeedTH", sans-serif';
         ctx.textBaseline = 'middle';
-        ctx.fillStyle = '#FFFFFF';
-        ctx.fillText(state.hookMain, curX, 48);
-        curX += mainW;
-        ctx.fillStyle = '#FFE135';
-        ctx.fillText(state.hookAccent, curX, 48);
+        ctx.fillStyle = '#FFFFFF'; ctx.fillText(l.main || '', cx, 48);
+        cx += mainW;
+        ctx.fillStyle = '#FFE135'; ctx.fillText(l.accent || '', cx, 48);
+      }
+      ctx.restore();
+    }
+
+    function drawSelectionGizmo(l) {
+      ctx.save();
+      if (l.type === 'arrow') {
+        // Draw 3 interactive control dots: start, bend, tip
+        ctx.strokeStyle = 'rgba(255,225,53,0.7)';
+        ctx.setLineDash([8, 8]); ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(l.sx, l.sy); ctx.lineTo(l.cx, l.cy); ctx.lineTo(l.ex, l.ey); ctx.stroke();
+        ctx.setLineDash([]);
+        [[l.sx, l.sy, '#38BDF8'], [l.cx, l.cy, '#FFE135'], [l.ex, l.ey, '#1BD96A']].forEach(([x,y,c]) => {
+          ctx.beginPath(); ctx.arc(x, y, 16, 0, Math.PI*2);
+          ctx.fillStyle = c; ctx.fill();
+          ctx.lineWidth = 4; ctx.strokeStyle = '#090D16'; ctx.stroke();
+        });
+      } else {
+        const b = measureLayerBox(l);
+        ctx.strokeStyle = '#FFE135';
+        ctx.lineWidth = 3;
+        ctx.setLineDash([10, 8]);
+        ctx.strokeRect(b.x - 8, b.y - 8, b.w + 16, b.h + 16);
+        ctx.setLineDash([]);
+        // Bottom-right resize handle
+        ctx.beginPath();
+        ctx.arc(b.x + b.w + 8, b.y + b.h + 8, 13, 0, Math.PI*2);
+        ctx.fillStyle = '#FFE135'; ctx.fill();
+        ctx.lineWidth = 3; ctx.strokeStyle = '#090D16'; ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function render(forExport = false) {
+      ctx.clearRect(0, 0, 1920, 1080);
+      // Background
+      if (bgImg) {
+        ctx.save();
+        ctx.filter = `contrast(${project.bg.con}) saturate(${project.bg.sat}) brightness(1.03)`;
+        const baseScale = Math.max(1920 / bgImg.width, 1080 / bgImg.height);
+        const w = bgImg.width * baseScale * project.bg.zoom;
+        const h = bgImg.height * baseScale * project.bg.zoom;
+        const x = (1920 - w)/2 + Number(project.bg.x);
+        const y = (1080 - h)/2 + Number(project.bg.y) - 20;
+        ctx.drawImage(bgImg, x, y, w, h);
         ctx.restore();
+      } else {
+        ctx.fillStyle = '#0F172A'; ctx.fillRect(0, 0, 1920, 1080);
+      }
+      // Vignette
+      const v = Number(project.bg.vig);
+      if (v > 0) {
+        const gL = ctx.createLinearGradient(0, 0, 1250, 0);
+        gL.addColorStop(0, `rgba(6,10,18,${0.85*v})`);
+        gL.addColorStop(0.55, `rgba(6,10,18,${0.22*v})`);
+        gL.addColorStop(1, 'rgba(6,10,18,0)');
+        ctx.fillStyle = gL; ctx.fillRect(0, 0, 1920, 1080);
+        const gB = ctx.createLinearGradient(0, 740, 0, 1080);
+        gB.addColorStop(0, 'rgba(5,8,15,0)');
+        gB.addColorStop(1, `rgba(5,8,15,${0.95*v})`);
+        ctx.fillStyle = gB; ctx.fillRect(0, 0, 1920, 1080);
+      }
+      // Layers
+      project.layers.forEach(drawLayer);
+      // Selection gizmo
+      if (!forExport) {
+        const sel = getSelected();
+        if (sel) drawSelectionGizmo(sel);
       }
     }
 
-    // Bind controls
-    ['bgZoom','bgX','bgY','bgSat','t1','c1','s1','t2','c2','s2','ringColor','arrowColor','ringSize','tagText','tagBg','stickerType','hookPill','hookPillBg','hookMain','hookAccent'].forEach(id => {
-      document.getElementById(id).addEventListener('input', e => {
-        state[id] = e.target.value;
-        if (id === 'bgZoom') document.getElementById('vZoom').textContent = Number(state.bgZoom).toFixed(2);
-        render();
+    // --- INSPECTOR & LAYER LIST UI ---
+    function refreshUI() {
+      document.getElementById('layerCount').textContent = project.layers.length;
+      const list = document.getElementById('layerList');
+      list.innerHTML = '';
+      [...project.layers].reverse().forEach(l => {
+        const div = document.createElement('div');
+        div.className = 'layer-item' + (l.id === selectedId ? ' active' : '');
+        const label = l.text || l.main || l.name || l.type;
+        div.innerHTML = `<span class="layer-name">${label}</span>
+          <button class="mini-btn" onclick="event.stopPropagation();moveLayer('${l.id}',1)">▲</button>
+          <button class="mini-btn" onclick="event.stopPropagation();moveLayer('${l.id}',-1)">▼</button>`;
+        div.onclick = () => { selectedId = l.id; refreshUI(); render(); };
+        list.appendChild(div);
       });
+
+      const body = document.getElementById('inspBody');
+      const sel = getSelected();
+      if (!sel) {
+        document.getElementById('inspTitle').textContent = 'คุณสมบัติชิ้นที่เลือก';
+        body.innerHTML = 'คลิกเลือกข้อความ วงกลม ลูกศร หรือสติกเกอร์บนภาพ เพื่อปรับแต่งรายละเอียดตรงนี้ครับ';
+        return;
+      }
+      document.getElementById('inspTitle').textContent = 'แก้ไข: ' + (sel.text || sel.name || sel.type);
+      let html = '';
+      if (sel.type === 'text3d') {
+        html = `
+          <div><label>ข้อความ</label><input type="text" value="${sel.text}" oninput="upd('text',this.value)" /></div>
+          <div class="row">
+            <div><label>สีข้อความ</label><input type="color" value="${sel.color}" oninput="upd('color',this.value)" /></div>
+            <div><label>ขนาด (${sel.size}px)</label><input type="range" min="48" max="220" value="${sel.size}" oninput="upd('size',+this.value)" /></div>
+          </div>
+          <div class="row">
+            <div><label>เอียง (${sel.rot}°)</label><input type="range" min="-25" max="25" step="0.5" value="${sel.rot}" oninput="upd('rot',+this.value)" /></div>
+            <div><label>ความหนา 3D</label><input type="range" min="4" max="30" value="${sel.depth}" oninput="upd('depth',+this.value)" /></div>
+          </div>`;
+      } else if (sel.type === 'ring') {
+        html = `
+          <div class="row">
+            <div><label>สีวงเรืองแสง</label><input type="color" value="${sel.color}" oninput="upd('color',this.value)" /></div>
+            <div><label>ความหนาเส้น</label><input type="range" min="6" max="28" value="${sel.thickness}" oninput="upd('thickness',+this.value)" /></div>
+          </div>
+          <div class="row">
+            <div><label>กว้าง (${sel.rx*2})</label><input type="range" min="45" max="320" value="${sel.rx}" oninput="upd('rx',+this.value)" /></div>
+            <div><label>สูง (${sel.ry*2})</label><input type="range" min="45" max="320" value="${sel.ry}" oninput="upd('ry',+this.value)" /></div>
+          </div>
+          <div><label>ความฟุ้งเรืองแสง</label><input type="range" min="0" max="80" value="${sel.glow}" oninput="upd('glow',+this.value)" /></div>`;
+      } else if (sel.type === 'arrow') {
+        html = `
+          <div class="row">
+            <div><label>สีลูกศร</label><input type="color" value="${sel.color}" oninput="upd('color',this.value)" /></div>
+            <div><label>ความหนาลูกศร</label><input type="range" min="10" max="36" value="${sel.width}" oninput="upd('width',+this.value)" /></div>
+          </div>
+          <div style="font-size:11.5px;color:#CBD5E1;">ลากจุด <b style="color:#38BDF8">ฟ้า(หาง)</b> · <b style="color:#FFE135">เหลือง(โค้ง)</b> · <b style="color:#1BD96A">เขียว(หัว)</b> บนภาพได้เลย!</div>`;
+      } else if (sel.type === 'sticker' || sel.type === 'customSticker') {
+        html = `
+          <div class="row">
+            <div><label>ขนาด (${sel.size}px)</label><input type="range" min="60" max="380" value="${sel.size}" oninput="upd('size',+this.value)" /></div>
+            <div><label>หมุน (${sel.rot}°)</label><input type="range" min="-180" max="180" value="${sel.rot}" oninput="upd('rot',+this.value)" /></div>
+          </div>
+          <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+            <input type="checkbox" ${sel.outline?'checked':''} onchange="upd('outline',this.checked)" /> ใส่ขอบขาวไดคัท (Die-cut)
+          </label>`;
+      } else if (sel.type === 'callout') {
+        html = `
+          <div><label>ข้อความป้าย</label><input type="text" value="${sel.text}" oninput="upd('text',this.value)" /></div>
+          <div class="row">
+            <div><label>สีป้าย</label><input type="color" value="${sel.bg}" oninput="upd('bg',this.value)" /></div>
+            <div><label>ขนาด (${sel.size}px)</label><input type="range" min="24" max="72" value="${sel.size}" oninput="upd('size',+this.value)" /></div>
+          </div>
+          <div><label>เอียง (${sel.rot}°)</label><input type="range" min="-20" max="20" step="0.5" value="${sel.rot}" oninput="upd('rot',+this.value)" /></div>`;
+      } else if (sel.type === 'hook') {
+        html = `
+          <div class="row">
+            <div><label>แท็กซ้าย</label><input type="text" value="${sel.pill}" oninput="upd('pill',this.value)" /></div>
+            <div><label>สีแท็ก</label><input type="color" value="${sel.pillBg}" oninput="upd('pillBg',this.value)" /></div>
+          </div>
+          <div><label>ข้อความหลัก (สีขาว)</label><input type="text" value="${sel.main}" oninput="upd('main',this.value)" /></div>
+          <div><label>ข้อความเน้น (สีเหลือง)</label><input type="text" value="${sel.accent}" oninput="upd('accent',this.value)" /></div>
+          <div><label>เอียง (${sel.rot}°)</label><input type="range" min="-10" max="10" step="0.5" value="${sel.rot}" oninput="upd('rot',+this.value)" /></div>`;
+      }
+      body.innerHTML = html;
+    }
+
+    window.upd = function(key, val) {
+      const sel = getSelected();
+      if (!sel) return;
+      sel[key] = val;
+      if (key === 'text') sel.name = val;
+      render();
+    };
+
+    // --- CANVAS MOUSE INTERACTION (Select, Drag, Resize, Arrow 3-Point Bend) ---
+    let drag = null;
+    function canvasPt(e) {
+      const r = cv.getBoundingClientRect();
+      return { x: (e.clientX - r.left) * (1920 / r.width), y: (e.clientY - r.top) * (1080 / r.height) };
+    }
+    cv.addEventListener('mousedown', e => {
+      const p = canvasPt(e);
+      const sel = getSelected();
+      // 1. Check handles of currently selected layer first
+      if (sel) {
+        if (sel.type === 'arrow') {
+          if (Math.hypot(p.x - sel.sx, p.y - sel.sy) < 28) { drag = { mode: 'arr-s', l: sel }; return; }
+          if (Math.hypot(p.x - sel.cx, p.y - sel.cy) < 28) { drag = { mode: 'arr-c', l: sel }; return; }
+          if (Math.hypot(p.x - sel.ex, p.y - sel.ey) < 28) { drag = { mode: 'arr-e', l: sel }; return; }
+        } else {
+          const b = measureLayerBox(sel);
+          if (Math.hypot(p.x - (b.x + b.w + 8), p.y - (b.y + b.h + 8)) < 26) {
+            drag = { mode: 'resize', l: sel, startX: p.x, startY: p.y, orig: JSON.parse(JSON.stringify(sel)) };
+            return;
+          }
+        }
+      }
+      // 2. Hit-test layers top-to-bottom
+      for (let i = project.layers.length - 1; i >= 0; i--) {
+        const l = project.layers[i];
+        const b = measureLayerBox(l);
+        if (p.x >= b.x - 12 && p.x <= b.x + b.w + 12 && p.y >= b.y - 12 && p.y <= b.y + b.h + 12) {
+          selectedId = l.id;
+          drag = { mode: 'move', l, startX: p.x, startY: p.y, orig: JSON.parse(JSON.stringify(l)) };
+          refreshUI(); render();
+          return;
+        }
+      }
+      selectedId = null; refreshUI(); render();
     });
-    ['showCircle','showHook'].forEach(id => {
-      document.getElementById(id).addEventListener('change', e => {
-        state[id] = e.target.checked;
+
+    window.addEventListener('mousemove', e => {
+      if (!drag) return;
+      const p = canvasPt(e);
+      const l = drag.l;
+      if (drag.mode === 'arr-s') { l.sx = Math.round(p.x); l.sy = Math.round(p.y); }
+      else if (drag.mode === 'arr-c') { l.cx = Math.round(p.x); l.cy = Math.round(p.y); }
+      else if (drag.mode === 'arr-e') { l.ex = Math.round(p.x); l.ey = Math.round(p.y); }
+      else if (drag.mode === 'move') {
+        const dx = Math.round(p.x - drag.startX), dy = Math.round(p.y - drag.startY);
+        if (l.type === 'arrow') {
+          l.sx = drag.orig.sx + dx; l.sy = drag.orig.sy + dy;
+          l.cx = drag.orig.cx + dx; l.cy = drag.orig.cy + dy;
+          l.ex = drag.orig.ex + dx; l.ey = drag.orig.ey + dy;
+        } else {
+          l.x = drag.orig.x + dx; l.y = drag.orig.y + dy;
+        }
+      } else if (drag.mode === 'resize') {
+        const dx = p.x - drag.startX, dy = p.y - drag.startY;
+        if (l.type === 'ring') {
+          l.rx = Math.max(40, Math.round(drag.orig.rx + dx * 0.6));
+          l.ry = Math.max(40, Math.round(drag.orig.ry + dy * 0.6));
+        } else if ('size' in l) {
+          l.size = Math.max(24, Math.round(drag.orig.size + (dx + dy) * 0.35));
+        }
+      }
+      render();
+    });
+
+    window.addEventListener('mouseup', () => {
+      if (drag) { drag = null; snapshotHistory(); refreshUI(); }
+    });
+
+    window.addEventListener('keydown', e => {
+      if (document.activeElement.tagName === 'INPUT') return;
+      if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); deleteSelected(); }
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); undo(); }
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') { e.preventDefault(); redo(); }
+    });
+
+    // --- BG CONTROLS & FILE UPLOADS ---
+    function syncBgInputs() {
+      document.getElementById('bgZoom').value = project.bg.zoom;
+      document.getElementById('lblZoom').textContent = Number(project.bg.zoom).toFixed(2);
+      document.getElementById('bgX').value = project.bg.x;
+      document.getElementById('bgY').value = project.bg.y;
+      document.getElementById('bgSat').value = project.bg.sat;
+      document.getElementById('bgCon').value = project.bg.con;
+      document.getElementById('bgVig').value = project.bg.vig;
+    }
+    [['bgZoom','zoom'],['bgX','x'],['bgY','y'],['bgSat','sat'],['bgCon','con'],['bgVig','vig']].forEach(([id,k]) => {
+      document.getElementById(id).addEventListener('input', e => {
+        project.bg[k] = +e.target.value;
+        if (k === 'zoom') document.getElementById('lblZoom').textContent = project.bg.zoom.toFixed(2);
         render();
       });
     });
 
-    // File upload & drag-drop image
     document.getElementById('bgFile').addEventListener('change', e => {
-      const f = e.target.files[0];
-      if (!f) return;
+      const f = e.target.files[0]; if (!f) return;
       const r = new FileReader();
-      r.onload = ev => loadBg(ev.target.result);
+      r.onload = ev => { project.bg.src = ev.target.result; loadBg(project.bg.src); snapshotHistory(); };
+      r.readAsDataURL(f);
+    });
+    document.getElementById('customStickerFile').addEventListener('change', e => {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = ev => {
+        const src = ev.target.result;
+        const im = new Image();
+        im.onload = () => {
+          imgCache[src] = im;
+          pushLayer({ type: 'customSticker', src, x: 1650, y: 200, size: 220, rot: 0, outline: true, name: f.name });
+        };
+        im.src = src;
+      };
       r.readAsDataURL(f);
     });
     document.body.addEventListener('dragover', e => e.preventDefault());
@@ -667,67 +1052,42 @@
       const f = e.dataTransfer.files[0];
       if (f && f.type.startsWith('image/')) {
         const r = new FileReader();
-        r.onload = ev => loadBg(ev.target.result);
+        r.onload = ev => { project.bg.src = ev.target.result; loadBg(project.bg.src); snapshotHistory(); };
         r.readAsDataURL(f);
       }
     });
 
-    // Interactive canvas dragging (Ring or Tag)
-    let dragMode = null, offX = 0, offY = 0;
-    function getPos(e) {
-      const rect = cv.getBoundingClientRect();
-      return {
-        x: (e.clientX - rect.left) * (1920 / rect.width),
-        y: (e.clientY - rect.top) * (1080 / rect.height)
-      };
-    }
-    cv.addEventListener('mousedown', e => {
-      const p = getPos(e);
-      if (state.showCircle && Math.hypot(p.x - state.ringX, p.y - state.ringY) <= state.ringSize * 0.65) {
-        dragMode = 'ring'; offX = p.x - state.ringX; offY = p.y - state.ringY;
-      } else if (state.tagText && p.x >= state.tagX && p.x <= state.tagX + 420 && p.y >= state.tagY && p.y <= state.tagY + 90) {
-        dragMode = 'tag'; offX = p.x - state.tagX; offY = p.y - state.tagY;
-      }
-    });
-    window.addEventListener('mousemove', e => {
-      if (!dragMode) return;
-      const p = getPos(e);
-      if (dragMode === 'ring') { state.ringX = Math.round(p.x - offX); state.ringY = Math.round(p.y - offY); }
-      if (dragMode === 'tag') { state.tagX = Math.round(p.x - offX); state.tagY = Math.round(p.y - offY); }
-      render();
-    });
-    window.addEventListener('mouseup', () => { dragMode = null; });
-
     function exportPNG() {
+      render(true);
       const a = document.createElement('a');
-      a.download = `mc_cover_${Date.now()}.png`;
+      a.download = `mc_cover_v2_${Date.now()}.png`;
       a.href = cv.toDataURL('image/png');
       a.click();
+      render(false);
     }
-
-    function saveTemplateJSON() {
-      const copy = { ...state };
-      delete copy.bgImg;
-      const blob = new Blob([JSON.stringify(copy, null, 2)], { type: 'application/json' });
+    function saveProjectJSON() {
+      const blob = new Blob([JSON.stringify(project, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
-      a.download = 'mc_cover_template.json';
+      a.download = 'mc_cover_v2_project.json';
       a.href = URL.createObjectURL(blob);
       a.click();
     }
-
     document.getElementById('loadJson').addEventListener('change', e => {
-      const f = e.target.files[0];
-      if (!f) return;
+      const f = e.target.files[0]; if (!f) return;
       const r = new FileReader();
       r.onload = ev => {
-        Object.assign(state, JSON.parse(ev.target.result));
-        syncInputs();
-        if (state.bgSrc) loadBg(state.bgSrc); else render();
+        project = JSON.parse(ev.target.result);
+        project.layers.forEach(l => {
+          if (l.type === 'customSticker' && l.src) {
+            const im = new Image(); im.onload = () => { imgCache[l.src] = im; render(); }; im.src = l.src;
+          }
+        });
+        syncBgInputs(); loadBg(project.bg.src); snapshotHistory(); refreshUI(); render();
       };
       r.readAsText(f);
     });
 
-    document.fonts.ready.then(() => applyPreset('comeback'));
+    document.fonts.ready.then(() => loadPreset('comeback'));
   </script>
 </body>
 </html>
