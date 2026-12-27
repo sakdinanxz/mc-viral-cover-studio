@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MC Viral Cover Studio v2 — Full Asset Library &amp; Layer Editor</title>
+  <title>MC Viral Cover Studio v2.1 — 15 Categorized Presets &amp; Layer Editor</title>
   <style>
     @font-face {
       font-family: "LINESeedTH";
@@ -28,7 +28,7 @@
       color: var(--text);
       height: 100vh;
       display: grid;
-      grid-template-columns: 330px 1fr 310px;
+      grid-template-columns: 350px 1fr 310px;
       grid-template-rows: 54px 1fr;
       overflow: hidden;
       user-select: none;
@@ -63,8 +63,8 @@
 
     .tabs {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 4px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 3px;
       background: #090E18;
       padding: 4px;
       border-radius: 11px;
@@ -72,8 +72,8 @@
     }
     .tab-btn {
       font-family: inherit;
-      font-size: 12px;
-      padding: 7px 4px;
+      font-size: 11.5px;
+      padding: 7px 2px;
       border: none;
       border-radius: 8px;
       background: transparent;
@@ -81,6 +81,65 @@
       cursor: pointer;
     }
     .tab-btn.active { background: #1E293B; color: var(--accent); }
+
+    .cat-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .cat-pill {
+      font-family: inherit;
+      font-size: 11.5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: #0C1322;
+      color: #CBD5E1;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+    .cat-pill:hover { border-color: rgba(255,225,53,0.5); color: #FFF; }
+    .cat-pill.active { background: var(--accent); color: #090D16; border-color: var(--accent); }
+
+    .preset-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .preset-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 11px;
+      border-radius: 11px;
+      background: #0D1422;
+      border: 1px solid rgba(255,255,255,0.09);
+      border-left: 5px solid var(--accent);
+      cursor: pointer;
+      transition: all 0.12s ease;
+      text-align: left;
+    }
+    .preset-card:hover {
+      background: #162138;
+      border-color: rgba(255,225,53,0.55);
+      transform: translateX(2px);
+    }
+    .preset-card.active {
+      background: rgba(255,225,53,0.10);
+      border-color: var(--accent);
+    }
+    .preset-icon { font-size: 24px; flex-shrink: 0; }
+    .preset-info { flex: 1; min-width: 0; }
+    .preset-title { font-size: 13.5px; color: #FFFFFF; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .preset-sub { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+    .preset-cat-tag {
+      font-size: 10px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      color: #CBD5E1;
+      flex-shrink: 0;
+    }
 
     .card {
       background: var(--card);
@@ -142,8 +201,6 @@
       font-size: 13.5px;
       padding: 8px 15px;
     }
-    .btn-danger { background: rgba(255,59,48,0.16); color: #FF6B63; border-color: rgba(255,59,48,0.35); }
-    .btn-danger:hover { background: rgba(255,59,48,0.28); }
     .asset-tile {
       display: flex;
       flex-direction: column;
@@ -231,13 +288,20 @@
     }
     .mini-btn:hover { background: rgba(255,255,255,0.18); color: #FFF; }
     .hidden { display: none !important; }
+    .keep-bg-toggle {
+      display: flex; align-items: center; gap: 7px;
+      font-size: 12px; color: #E2E8F0; cursor: pointer;
+      background: rgba(27,217,106,0.10);
+      border: 1px solid rgba(27,217,106,0.28);
+      padding: 7px 10px; border-radius: 9px;
+    }
   </style>
 </head>
 <body>
   <header>
     <div class="brand">
       <span>MC Viral Cover Studio</span>
-      <span class="pill-v2">v2.0 · คลังองค์ประกอบปรับได้ทุกชิ้น</span>
+      <span class="pill-v2">v2.1 · 15 คลังพรีเซ็ตแยกหมวดหมู่</span>
     </div>
     <div class="top-actions">
       <button class="btn" onclick="undo()" title="Ctrl+Z">↩ ย้อนกลับ</button>
@@ -249,17 +313,35 @@
     </div>
   </header>
 
-  <!-- LEFT PANEL: ASSET LIBRARY -->
+  <!-- LEFT PANEL: CATEGORIZED PRESETS + ASSET LIBRARY -->
   <aside class="left">
     <div class="tabs">
-      <button class="tab-btn active" onclick="switchTab('stickers', this)">สติกเกอร์</button>
+      <button class="tab-btn active" onclick="switchTab('presets', this)">พรีเซ็ต</button>
+      <button class="tab-btn" onclick="switchTab('stickers', this)">สติกเกอร์</button>
       <button class="tab-btn" onclick="switchTab('shapes', this)">วง/ลูกศร</button>
       <button class="tab-btn" onclick="switchTab('text', this)">ข้อความ</button>
-      <button class="tab-btn" onclick="switchTab('bg', this)">ฉาก/พรีเซ็ต</button>
+      <button class="tab-btn" onclick="switchTab('bg', this)">ฉากหลัง</button>
+    </div>
+
+    <!-- TAB 0: CATEGORIZED PRESET LIBRARY (15 PRESETS) -->
+    <div id="tab-presets" class="tab-pane" style="display:flex;flex-direction:column;gap:9px;">
+      <label class="keep-bg-toggle">
+        <input id="keepBgCheck" type="checkbox" />
+        <span>คงรูปฉากหลังเดิมไว้ (เปลี่ยนเฉพาะเลย์เอาต์)</span>
+      </label>
+      <div class="cat-bar" id="catBar">
+        <button class="cat-pill active" onclick="filterCategory('all', this)">ทั้งหมด (15)</button>
+        <button class="cat-pill" onclick="filterCategory('comeback', this)">🔥 คัมแบ็ก/เล่าเรื่อง</button>
+        <button class="cat-pill" onclick="filterCategory('boss', this)">😱 บอส/ช็อก</button>
+        <button class="cat-pill" onclick="filterCategory('mod', this)">🧩 Mod/Shader</button>
+        <button class="cat-pill" onclick="filterCategory('challenge', this)">⚔️ แกล้ง/ชาเลนจ์</button>
+        <button class="cat-pill" onclick="filterCategory('build', this)">💎 ฟาร์ม/สร้าง</button>
+      </div>
+      <div class="preset-list" id="presetList"></div>
     </div>
 
     <!-- TAB 1: STICKER LIBRARY -->
-    <div id="tab-stickers" class="tab-pane" style="display:flex;flex-direction:column;gap:10px;">
+    <div id="tab-stickers" class="tab-pane hidden" style="display:flex;flex-direction:column;gap:10px;">
       <div class="card">
         <div class="card-title">คลังสติกเกอร์พิกเซลขอบขาว (คลิกเพื่อเพิ่ม)</div>
         <div class="grid-3">
@@ -300,7 +382,7 @@
           <button class="btn" onclick="addArrow('#FF2222')">↪ ลูกศรโค้งแดง</button>
           <button class="btn" onclick="addArrow('#FFE135')">↪ ลูกศรโค้งเหลือง</button>
           <button class="btn" onclick="addArrow('#1BD96A')">↪ ลูกศรโค้งเขียว</button>
-          <button class="btn" onclick="addArrow('#FFFFFF')">↪ ลูกศรโค้งขาว</button>
+          <button class="btn" onclick="addArrow('#38BDF8')">↪ ลูกศรโค้งฟ้า</button>
         </div>
         <div style="font-size:11.5px;color:var(--muted);line-height:1.45;">
           💡 คลิกเลือกลูกศรบนภาพ แล้วลากจุด <b>หาง · จุดดัดโค้ง · หัวลูกศร</b> ได้อิสระทุกทิศทาง!
@@ -331,16 +413,8 @@
       </div>
     </div>
 
-    <!-- TAB 4: BACKGROUND & PRESETS -->
+    <!-- TAB 4: BACKGROUND -->
     <div id="tab-bg" class="tab-pane hidden" style="display:flex;flex-direction:column;gap:10px;">
-      <div class="card">
-        <div class="card-title">แม่แบบสำเร็จรูป (โหลดแล้วแก้ได้ทุกชิ้น)</div>
-        <div class="grid-3">
-          <button class="btn" onclick="loadPreset('comeback')">1. รอบ 8 ปี</button>
-          <button class="btn" onclick="loadPreset('warden')">2. บอสช็อก</button>
-          <button class="btn" onclick="loadPreset('modrinth')">3. Modrinth</button>
-        </div>
-      </div>
       <div class="card">
         <div class="card-title">ภาพฉากหลัง (ตัว Minecraft ของคุณ)</div>
         <label class="drop-zone" for="bgFile">คลิกอัปโหลด หรือ ลากรูปเกมวางบนจอได้เลย</label>
@@ -371,10 +445,10 @@
       <canvas id="cv" width="1920" height="1080"></canvas>
     </div>
     <div class="hint">
-      <span>🖱️ <b>คลิกเลือก</b> เพื่อแก้ไขทางขวา</span>
-      <span>• <b>ลากย้าย</b> ได้ทุกชิ้น</span>
-      <span>• ลูกศรลากได้ทั้ง <b>3 จุด (หาง/โค้ง/หัว)</b></span>
-      <span>• กด <b>Delete</b> เพื่อลบชิ้นที่เลือก</span>
+      <span>🖱️ <b>คลิกพรีเซ็ตทางซ้าย</b> เพื่อเปลี่ยนสไตล์ทันที</span>
+      <span>• <b>ลากย้าย/ย่อขยาย</b> ได้ทุกชิ้น</span>
+      <span>• ลูกศรดัดได้ <b>3 จุด</b></span>
+      <span>• กด <b>Delete</b> ลบชิ้นที่เลือก</span>
     </div>
   </main>
 
@@ -406,7 +480,6 @@
     const cv = document.getElementById('cv');
     const ctx = cv.getContext('2d');
 
-    // Pixel Art Library (all drawn crisp with thick white die-cut outline!)
     const PIXEL_ART = {
       sword: { size: 16, rects: [[12,1,3,3,'#38BDF8'],[11,2,3,3,'#7DD3FC'],[10,3,3,3,'#38BDF8'],[9,4,3,3,'#0EA5E9'],[8,5,3,3,'#7DD3FC'],[7,6,3,3,'#38BDF8'],[6,7,3,3,'#0EA5E9'],[5,8,3,3,'#38BDF8'],[3,7,2,2,'#0369A1'],[4,8,2,2,'#0284C7'],[6,10,2,2,'#0284C7'],[7,11,2,2,'#0369A1'],[3,10,2,2,'#92400E'],[2,11,2,2,'#B45309'],[1,12,2,2,'#78350F']] },
       heart: { size: 11, rects: [[1,0,3,1,'#111'],[7,0,3,1,'#111'],[0,1,1,4,'#111'],[10,1,1,4,'#111'],[4,1,3,1,'#111'],[1,1,3,4,'#EF4444'],[7,1,3,4,'#EF4444'],[4,2,3,5,'#DC2626'],[2,2,1,1,'#FCA5A5'],[1,5,9,1,'#DC2626'],[2,6,7,1,'#B91C1C'],[3,7,5,1,'#B91C1C'],[4,8,3,1,'#991B1B'],[5,9,1,1,'#111']] },
@@ -424,7 +497,187 @@
       modrinth: { size: 12, rects: [[2,0,8,2,'#1BD96A'],[0,2,12,8,'#1BD96A'],[2,10,8,2,'#1BD96A'],[2,2,8,8,'#091E13'],[3,4,2,5,'#1BD96A'],[5,5,2,2,'#1BD96A'],[7,4,2,5,'#1BD96A']] }
     };
 
-    let nextId = 1;
+    // --- 15 CATEGORIZED HIGH-CTR MINECRAFT PRESETS ---
+    function mkPreset(cfg) {
+      const layers = [
+        { id:'L1', type:'text3d', text:cfg.t1, x:68, y:64, size:cfg.s1||132, color:cfg.c1||'#FFFFFF', rot:-2.5, depth:18, name:cfg.t1 },
+        { id:'L2', type:'text3d', text:cfg.t2, x:68, y:64+(cfg.s1||132)*1.04, size:cfg.s2||152, color:cfg.c2||'#FFE135', rot:-2.5, depth:18, name:cfg.t2 },
+        { id:'L3', type:'ring', x:cfg.rx||1010, y:cfg.ry||640, rx:cfg.rw||115, ry:cfg.rh||125, color:cfg.ringC||'#FF2222', thickness:13, glow:40, name:'วงเรืองแสง' },
+        { id:'L4', type:'arrow', sx:cfg.asx||475, sy:cfg.asy||495, cx:cfg.acx||675, cy:cfg.acy||675, ex:cfg.aex||880, ey:cfg.aey||630, color:cfg.arrC||'#FF2222', width:20, name:'ลูกศรโค้งขอบขาว' },
+        { id:'L5', type:'callout', text:cfg.tag, x:cfg.tx||1155, y:cfg.ty||475, size:38, bg:cfg.tagBg||'#FF2222', rot:cfg.trot??3.5, name:cfg.tag },
+        { id:'L6', type:'sticker', kind:cfg.st1||'sword', x:1750, y:145, size:162, rot:12, outline:true, name:'สติกเกอร์ '+(cfg.st1||'sword') }
+      ];
+      if (cfg.st2) {
+        layers.push({ id:'L8', type:'sticker', kind:cfg.st2, x:1745, y:335, size:120, rot:-12, outline:true, name:'สติกเกอร์ '+cfg.st2 });
+      }
+      layers.push({ id:'L7', type:'hook', pill:cfg.pill, pillBg:cfg.pillBg||'#FF2D20', main:cfg.hMain, accent:cfg.hAcc, x:68, y:944, rot:-1.5, name:'ป้าย Hook ล่าง' });
+      return {
+        id: cfg.id, cat: cfg.cat, catLabel: cfg.catLabel, icon: cfg.icon, accent: cfg.accent,
+        title: cfg.title, sub: cfg.sub,
+        bg: cfg.bg, layers
+      };
+    }
+
+    const PRESET_LIBRARY = [
+      // 1. COMEBACK / STORY
+      mkPreset({
+        id:'comeback8y', cat:'comeback', catLabel:'คัมแบ็ก', icon:'🔥', accent:'#FFE135',
+        title:'กลับมาเล่นรอบ 8 ปี + ผ้าคลุม', sub:'กลับมาเล่น ในรอบ 8 ปี!! · PVP 1.8.9',
+        bg:{ src:'presets/f_ice.png', zoom:1.16, x:55, y:28, sat:1.24, con:1.14, vig:0.65 },
+        t1:'กลับมาเล่น', c1:'#FFFFFF', s1:128, t2:'ในรอบ 8 ปี!!', c2:'#FFE135', s2:162,
+        rx:1008, ry:645, rw:108, rh:122, ringC:'#FF2222', arrC:'#FF2222',
+        tag:'ผ้าคลุมเพื่อนลงให้?!', tagBg:'#FF2222', st1:'sword',
+        pill:'PVP 1.8.9', pillBg:'#FF2D20', hMain:'งงไปหมดแล้ว', hAcc:'ลืมวิธีคราฟ!!'
+      }),
+      mkPreset({
+        id:'ep1survival', cat:'comeback', catLabel:'เล่าเรื่อง', icon:'🌱', accent:'#22C55E',
+        title:'EP.1 เริ่มต้นเอาชีวิตรอด', sub:'เริ่มต้นใหม่ เอาชีวิตรอด!! · มือใหม่หัดเล่น',
+        bg:{ src:'presets/f_cape.png', zoom:1.16, x:95, y:24, sat:1.24, con:1.14, vig:0.62 },
+        t1:'เริ่มต้นใหม่', c1:'#FFFFFF', s1:130, t2:'เอาชีวิตรอด!!', c2:'#FFE135', s2:148,
+        rx:1065, ry:640, rw:130, rh:155, ringC:'#FFE135', arrC:'#FFE135',
+        asx:465, asy:495, acx:655, acy:685, aex:915, aey:628,
+        tag:'ไม่รู้เรื่องอะไรเลย!', tx:1225, ty:465, tagBg:'#22C55E', st1:'grass',
+        pill:'EP.1', pillBg:'#22C55E', hMain:'คืนแรกจะรอดไหม', hAcc:'พาคนดูมาสอนผม!'
+      }),
+      mkPreset({
+        id:'100days', cat:'comeback', catLabel:'100 วัน', icon:'👑', accent:'#38BDF8',
+        title:'100 วัน Hardcore รอดไหม?!', sub:'100 วัน รอดไหมวะ?! · ตาย = ลบโลก',
+        bg:{ src:'presets/f_ice.png', zoom:1.20, x:60, y:25, sat:1.28, con:1.16, vig:0.68 },
+        t1:'100 วัน', c1:'#38BDF8', s1:158, t2:'รอดไหมวะ?!', c2:'#FFFFFF', s2:142,
+        rx:1008, ry:635, rw:125, rh:145, ringC:'#38BDF8', arrC:'#38BDF8',
+        tag:'ตาย = ลบโลก!!', tx:1165, ty:470, tagBg:'#FF2222', st1:'crown', st2:'heart',
+        pill:'HARDCORE', pillBg:'#FF2222', hMain:'เอาชีวิตรอด 100 วัน', hAcc:'ห้ามตายแม้แต่ครั้งเดียว!'
+      }),
+
+      // 2. BOSS / SHOCK
+      mkPreset({
+        id:'warden', cat:'boss', catLabel:'บอสช็อก', icon:'😱', accent:'#FF453A',
+        title:'เจอบอส Warden ช็อก!!', sub:'ตัวอะไรวะ?! ไม่ทันยุคนี้!! · อึดจัด',
+        bg:{ src:'presets/f_outro.png', zoom:1.22, x:95, y:20, sat:1.26, con:1.15, vig:0.72 },
+        t1:'ตัวอะไรวะ?!', c1:'#FFFFFF', s1:144, t2:'ไม่ทันยุคนี้!!', c2:'#FF453A', s2:150,
+        rx:980, ry:810, rw:105, rh:105, ringC:'#FF2222', arrC:'#FF2222',
+        asx:420, asy:510, acx:525, acy:790, aex:855, aey:800,
+        tag:'อึดจัด!! ปวดหัวละ', tx:1120, ty:745, tagBg:'#FFE135', trot:-3, st1:'heart',
+        pill:'รอบ 8 ปี', pillBg:'#FFE135', hMain:'เจอตัวนี้เข้าไป', hAcc:'วิ่งหนีแทบไม่ทัน!'
+      }),
+      mkPreset({
+        id:'halfheart', cat:'boss', catLabel:'เกือบตาย', icon:'💔', accent:'#EF4444',
+        title:'เหลือหัวใจครึ่งดวง!! (Clutch)', sub:'เกือบตาย!! เหลือครึ่งดวง! · รอดมาได้ไง',
+        bg:{ src:'presets/f_outro.png', zoom:1.26, x:80, y:10, sat:1.30, con:1.18, vig:0.76 },
+        t1:'เกือบตาย!!', c1:'#FF453A', s1:150, t2:'เหลือครึ่งดวง!', c2:'#FFFFFF', s2:136,
+        rx:1050, ry:560, rw:125, rh:155, ringC:'#FF2222', arrC:'#FFE135',
+        asx:450, asy:495, acx:660, acy:630, aex:905, aey:560,
+        tag:'0.5 HP!!', tx:1205, ty:450, tagBg:'#FF2222', st1:'halfheart', st2:'bolt',
+        pill:'CLUTCH', pillBg:'#FF2222', hMain:'เสี้ยววินาทีเฉียดตาย', hAcc:'รอดมาได้ไงวะ?!'
+      }),
+      mkPreset({
+        id:'creepy', cat:'boss', catLabel:'หลอน/แปลก', icon:'👁️', accent:'#A855F7',
+        title:'อย่าหันหลัง!! เจอของแปลก', sub:'อย่าหันหลัง!! มันอยู่ตรงนั้น · ???',
+        bg:{ src:'presets/f_outro.png', zoom:1.20, x:90, y:22, sat:0.95, con:1.22, vig:0.85 },
+        t1:'อย่าหันหลัง!!', c1:'#FFFFFF', s1:136, t2:'มันอยู่ตรงนั้น', c2:'#FF453A', s2:142,
+        rx:980, ry:810, rw:115, rh:115, ringC:'#FF2222', arrC:'#FF2222',
+        asx:420, asy:510, acx:535, acy:790, aex:848, aey:802,
+        tag:'เห็นเหมือนกันใช่ไหม?!', tx:1120, ty:740, tagBg:'#0F172A', trot:-2, st1:'qmark',
+        pill:'MYSTERY', pillBg:'#7C3AED', hMain:'เจออะไรแปลกๆ ในโลกนี้', hAcc:'ขนลุกจัด!!'
+      }),
+
+      // 3. MODS / SHADER
+      mkPreset({
+        id:'modrinth', cat:'mod', catLabel:'Modrinth', icon:'🟢', accent:'#1BD96A',
+        title:'Modrinth ยุคใหม่ งงหมดแล้ว!', sub:'MODRINTH งงไปหมดแล้ว!! · ทิ้งเกม = ทิ้งสมอง',
+        bg:{ src:'presets/f_cape.png', zoom:1.16, x:95, y:24, sat:1.24, con:1.14, vig:0.65 },
+        t1:'MODRINTH', c1:'#1BD96A', s1:150, t2:'งงไปหมดแล้ว!!', c2:'#FFFFFF', s2:132,
+        rx:1065, ry:640, rw:130, rh:160, ringC:'#FFE135', arrC:'#1BD96A',
+        asx:465, asy:495, acx:655, acy:685, aex:915, aey:628,
+        tag:'ทิ้งเกม = ทิ้งสมอง', tx:1230, ty:455, tagBg:'#1BD96A', st1:'modrinth', st2:'grass',
+        pill:'NEW ERA', pillBg:'#1BD96A', hMain:'รื้อฟื้นใหม่หมด', hAcc:'พาคนดูมาสอนผม!'
+      }),
+      mkPreset({
+        id:'ultrashader', cat:'mod', catLabel:'Shader', icon:'✨', accent:'#38BDF8',
+        title:'ลง Shader ภาพโคตรสวย!!', sub:'ภาพอย่างสวย!! มายคราฟจริงดิ?! · Ultra Shader',
+        bg:{ src:'presets/f_ice.png', zoom:1.14, x:55, y:26, sat:1.36, con:1.16, vig:0.55 },
+        t1:'ภาพอย่างสวย!!', c1:'#38BDF8', s1:136, t2:'มายคราฟจริงดิ?!', c2:'#FFFFFF', s2:128,
+        rx:1008, ry:645, rw:135, rh:135, ringC:'#38BDF8', arrC:'#38BDF8',
+        tag:'คอมแทบระเบิด 🔥', tx:1175, ty:475, tagBg:'#0EA5E9', st1:'modrinth', st2:'diamond',
+        pill:'SHADER', pillBg:'#0284C7', hMain:'เปิดสุดทุกอย่าง 60FPS', hAcc:'น้ำสะท้อนอย่างกับของจริง!'
+      }),
+      mkPreset({
+        id:'brokenmod', cat:'mod', catLabel:'รีวิวม็อด', icon:'🧩', accent:'#F97316',
+        title:'ลงม็อดนี้เข้าไป เกมพังเลย!!', sub:'ลงม็อดนี้เข้าไป เกมพังเลย!! · ห้ามลงตาม',
+        bg:{ src:'presets/f_cape.png', zoom:1.18, x:90, y:20, sat:1.28, con:1.15, vig:0.65 },
+        t1:'ลงม็อดนี้เข้าไป', c1:'#FFFFFF', s1:122, t2:'เกมพังเลย!!', c2:'#FFE135', s2:156,
+        rx:1065, ry:640, rw:125, rh:150, ringC:'#1BD96A', arrC:'#1BD96A',
+        asx:465, asy:495, acx:655, acy:685, aex:920, aey:628,
+        tag:'ห้ามลงตามเด็ดขาด!', tx:1225, ty:465, tagBg:'#FF2222', st1:'tnt', st2:'modrinth',
+        pill:'MOD REVIEW', pillBg:'#1BD96A', hMain:'ม็อดสุดป่วนใน Modrinth', hAcc:'ฮาจนปวดท้อง!'
+      }),
+
+      // 4. CHALLENGE / TROLL / PVP
+      mkPreset({
+        id:'tnttroll', cat:'challenge', catLabel:'แกล้งเพื่อน', icon:'🧨', accent:'#FF2222',
+        title:'วาง TNT แกล้งเพื่อนบ้านหาย!!', sub:'วาง TNT 1000 ลูก บ้านเพื่อนหาย!!',
+        bg:{ src:'presets/f_cape.png', zoom:1.18, x:95, y:24, sat:1.30, con:1.18, vig:0.70 },
+        t1:'วาง TNT 1000 ลูก', c1:'#FFE135', s1:122, t2:'บ้านเพื่อนหาย!!', c2:'#FF453A', s2:142,
+        rx:1065, ry:640, rw:130, rh:150, ringC:'#FF2222', arrC:'#FF2222',
+        asx:465, asy:495, acx:655, acy:685, aex:915, aey:628,
+        tag:'เพื่อนร้องไห้แน่ 😂', tx:1225, ty:465, tagBg:'#FF2222', st1:'tnt', st2:'flame',
+        pill:'TROLL', pillBg:'#FF2222', hMain:'แกล้งเพื่อนหนักจัด', hAcc:'โดนด่ายับแน่นอน!'
+      }),
+      mkPreset({
+        id:'pvp1v10', cat:'challenge', catLabel:'PVP', icon:'⚔️', accent:'#F59E0B',
+        title:'1 รุม 10 ใครจะรอด?!', sub:'1 รุม 10 ใครจะรอด?! · PVP โคตรตึง',
+        bg:{ src:'presets/f_ice.png', zoom:1.20, x:60, y:22, sat:1.28, con:1.18, vig:0.68 },
+        t1:'1 รุม 10', c1:'#FFE135', s1:168, t2:'ใครจะรอด?!', c2:'#FFFFFF', s2:140,
+        rx:1008, ry:640, rw:120, rh:140, ringC:'#FFE135', arrC:'#FF2222',
+        tag:'PVP 1.8.9 คืนชีพ!', tx:1165, ty:470, tagBg:'#FF2222', st1:'sword', st2:'bolt',
+        pill:'PVP PRO', pillBg:'#F59E0B', hMain:'เดือดจัดทั้งเซิร์ฟ', hAcc:'ตบยับไม่ยั้งมือ!'
+      }),
+      mkPreset({
+        id:'donttouch', cat:'challenge', catLabel:'ชาเลนจ์', icon:'😈', accent:'#22C55E',
+        title:'ห้ามแตะสีเขียว พลาด = ตาย!!', sub:'ห้ามแตะสีเขียว พลาด = ตาย!! · ยากเกินไปไหม',
+        bg:{ src:'presets/f_outro.png', zoom:1.18, x:90, y:22, sat:1.28, con:1.15, vig:0.68 },
+        t1:'ห้ามแตะสีเขียว', c1:'#1BD96A', s1:126, t2:'พลาด = ตาย!!', c2:'#FF453A', s2:150,
+        rx:1050, ry:560, rw:125, rh:150, ringC:'#1BD96A', arrC:'#FFE135',
+        asx:450, asy:495, acx:660, acy:630, aex:905, aey:560,
+        tag:'ยากเกินมนุษย์!!', tx:1205, ty:455, tagBg:'#FFE135', st1:'creeper',
+        pill:'CHALLENGE', pillBg:'#1BD96A', hMain:'ชาเลนจ์สุดปั่นในมายคราฟ', hAcc:'จะจบเกมได้ไหม?!'
+      }),
+
+      // 5. BUILD / FARM / RICH
+      mkPreset({
+        id:'richdiamond', cat:'build', catLabel:'ฟาร์มรวย', icon:'💎', accent:'#38BDF8',
+        title:'รวยจัด!! เจอเพชรไม่หยุด!', sub:'รวยจัด!! เจอเพชรไม่หยุด! · ดวงดีเกินมนุษย์',
+        bg:{ src:'presets/f_ice.png', zoom:1.16, x:55, y:28, sat:1.30, con:1.15, vig:0.62 },
+        t1:'รวยจัด!!', c1:'#38BDF8', s1:158, t2:'เจอเพชรไม่หยุด!', c2:'#FFFFFF', s2:126,
+        rx:1008, ry:645, rw:120, rh:135, ringC:'#38BDF8', arrC:'#38BDF8',
+        tag:'ขุดยังไงให้ได้ขนาดนี้?!', tx:1160, ty:475, tagBg:'#0EA5E9', st1:'diamond', st2:'pickaxe',
+        pill:'MINING', pillBg:'#0284C7', hMain:'ลงเหมืองแค่ 10 นาที', hAcc:'ได้เพชรเต็มตัว!!'
+      }),
+      mkPreset({
+        id:'secretbase', cat:'build', catLabel:'สร้างฐาน', icon:'🏠', accent:'#FACC15',
+        title:'สร้างฐานลับใต้ดิน เนียน 100%', sub:'ฐานลับใต้ดิน เพื่อนหาไม่เจอ! · ซ่อนของ',
+        bg:{ src:'presets/f_cape.png', zoom:1.16, x:95, y:24, sat:1.25, con:1.14, vig:0.64 },
+        t1:'ฐานลับใต้ดิน', c1:'#FFE135', s1:136, t2:'เพื่อนหาไม่เจอ!', c2:'#FFFFFF', s2:128,
+        rx:1065, ry:640, rw:130, rh:150, ringC:'#FFE135', arrC:'#1BD96A',
+        asx:465, asy:495, acx:655, acy:685, aex:915, aey:628,
+        tag:'เนียนจัด 100% 🤫', tx:1225, ty:465, tagBg:'#1BD96A', st1:'apple',
+        pill:'SECRET BASE', pillBg:'#FFE135', hMain:'ซ่อนทางเข้าลับสุดยอด', hAcc:'เดินผ่านยังไม่รู้!!'
+      }),
+      mkPreset({
+        id:'maxgear', cat:'build', catLabel:'โชว์ของ', icon:'👑', accent:'#F59E0B',
+        title:'ของฟูลเซ็ต!! โหดเกินต้าน!', sub:'ของฟูลเซ็ต!! โหดเกินต้าน! · บอสไหนก็มาดิ',
+        bg:{ src:'presets/f_outro.png', zoom:1.22, x:95, y:20, sat:1.30, con:1.16, vig:0.66 },
+        t1:'ของฟูลเซ็ต!!', c1:'#FFE135', s1:142, t2:'โหดเกินต้าน!', c2:'#FFFFFF', s2:142,
+        rx:1050, ry:560, rw:130, rh:160, ringC:'#FFE135', arrC:'#FFE135',
+        asx:450, asy:495, acx:660, acy:630, aex:905, aey:560,
+        tag:'MAX ENCHANT ✨', tx:1205, ty:455, tagBg:'#F59E0B', st1:'crown', st2:'sword',
+        pill:'MAX GEAR', pillBg:'#F59E0B', hMain:'อัปเกรดของจนสุดทาง', hAcc:'บอสไหนก็มาดิครับ!'
+      })
+    ];
+
+    let nextId = 100;
+    let activePresetId = 'comeback8y';
+    let currentCat = 'all';
     let project = {
       bg: { src: 'presets/f_ice.png', zoom: 1.16, x: 55, y: 28, sat: 1.24, con: 1.14, vig: 0.65 },
       layers: []
@@ -469,14 +722,58 @@
       btn.classList.add('active');
     }
 
+    function filterCategory(cat, btn) {
+      currentCat = cat;
+      document.querySelectorAll('.cat-pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderPresetCards();
+    }
+
+    function renderPresetCards() {
+      const wrap = document.getElementById('presetList');
+      wrap.innerHTML = '';
+      const list = currentCat === 'all' ? PRESET_LIBRARY : PRESET_LIBRARY.filter(p => p.cat === currentCat);
+      list.forEach(p => {
+        const el = document.createElement('button');
+        el.className = 'preset-card' + (p.id === activePresetId ? ' active' : '');
+        el.style.borderLeftColor = p.accent;
+        el.innerHTML = `
+          <span class="preset-icon">${p.icon}</span>
+          <div class="preset-info">
+            <div class="preset-title">${p.title}</div>
+            <div class="preset-sub">${p.sub}</div>
+          </div>
+          <span class="preset-cat-tag">${p.catLabel}</span>`;
+        el.onclick = () => applyPresetById(p.id);
+        wrap.appendChild(el);
+      });
+    }
+
+    function applyPresetById(id) {
+      const p = PRESET_LIBRARY.find(x => x.id === id);
+      if (!p) return;
+      activePresetId = id;
+      const keepBg = document.getElementById('keepBgCheck').checked;
+      const prevBg = JSON.parse(JSON.stringify(project.bg));
+      project = {
+        bg: keepBg ? prevBg : JSON.parse(JSON.stringify(p.bg)),
+        layers: JSON.parse(JSON.stringify(p.layers))
+      };
+      selectedId = 'L3';
+      syncBgInputs();
+      if (!keepBg) loadBg(project.bg.src);
+      snapshotHistory();
+      renderPresetCards();
+      refreshUI();
+      render();
+    }
+
     // --- LAYER CREATORS ---
     function pushLayer(layer) {
       layer.id = 'L' + (nextId++);
       project.layers.push(layer);
       selectedId = layer.id;
-      snapshotHistory();
-      refreshUI();
-      render();
+      snapshotHistory(); refreshUI(); render();
     }
     function addSticker(kind) {
       pushLayer({ type: 'sticker', kind, x: 1680, y: 160, size: 160, rot: 12, outline: true, name: 'สติกเกอร์ ' + kind });
@@ -498,7 +795,6 @@
     }
 
     function getSelected() { return project.layers.find(l => l.id === selectedId) || null; }
-
     function deleteSelected() {
       if (!selectedId) return;
       project.layers = project.layers.filter(l => l.id !== selectedId);
@@ -527,58 +823,7 @@
       snapshotHistory(); refreshUI(); render();
     }
 
-    // --- PRESETS ---
-    function loadPreset(name) {
-      if (name === 'comeback') {
-        project = {
-          bg: { src: 'presets/f_ice.png', zoom: 1.16, x: 55, y: 28, sat: 1.24, con: 1.14, vig: 0.65 },
-          layers: [
-            { id: 'L1', type: 'text3d', text: 'กลับมาเล่น', x: 68, y: 68, size: 128, color: '#FFFFFF', rot: -2.5, depth: 18, name: 'กลับมาเล่น' },
-            { id: 'L2', type: 'text3d', text: 'ในรอบ 8 ปี!!', x: 68, y: 202, size: 162, color: '#FFE135', rot: -2.5, depth: 18, name: 'ในรอบ 8 ปี!!' },
-            { id: 'L3', type: 'ring', x: 1008, y: 645, rx: 108, ry: 122, color: '#FF2222', thickness: 13, glow: 38, name: 'วงแดงผ้าคลุม' },
-            { id: 'L4', type: 'arrow', sx: 480, sy: 495, cx: 675, cy: 675, ex: 882, ey: 630, color: '#FF2222', width: 20, name: 'ลูกศรชี้ผ้าคลุม' },
-            { id: 'L5', type: 'callout', text: 'ผ้าคลุมเพื่อนลงให้?!', x: 1150, y: 475, size: 38, bg: '#FF2222', rot: 4, name: 'ผ้าคลุมเพื่อนลงให้?!' },
-            { id: 'L6', type: 'sticker', kind: 'sword', x: 1750, y: 145, size: 165, rot: 12, outline: true, name: 'สติกเกอร์ sword' },
-            { id: 'L7', type: 'hook', pill: 'PVP 1.8.9', pillBg: '#FF2D20', main: 'งงไปหมดแล้ว', accent: 'ลืมวิธีคราฟ!!', x: 68, y: 944, rot: -1.5, name: 'ป้าย Hook ล่าง' }
-          ]
-        };
-      } else if (name === 'warden') {
-        project = {
-          bg: { src: 'presets/f_outro.png', zoom: 1.22, x: 95, y: 20, sat: 1.26, con: 1.15, vig: 0.72 },
-          layers: [
-            { id: 'L1', type: 'text3d', text: 'ตัวอะไรวะ?!', x: 64, y: 64, size: 144, color: '#FFFFFF', rot: -2.5, depth: 18, name: 'ตัวอะไรวะ?!' },
-            { id: 'L2', type: 'text3d', text: 'ไม่ทันยุคนี้!!', x: 64, y: 210, size: 150, color: '#FF453A', rot: -2.5, depth: 18, name: 'ไม่ทันยุคนี้!!' },
-            { id: 'L3', type: 'ring', x: 980, y: 810, rx: 105, ry: 105, color: '#FF2222', thickness: 13, glow: 40, name: 'วงแดง Warden' },
-            { id: 'L4', type: 'arrow', sx: 420, sy: 510, cx: 525, cy: 790, ex: 855, ey: 800, color: '#FF2222', width: 20, name: 'ลูกศรชี้ Warden' },
-            { id: 'L5', type: 'callout', text: 'อึดจัด!! ปวดหัวละ', x: 1120, y: 745, size: 38, bg: '#FFE135', rot: -3, name: 'อึดจัด!! ปวดหัวละ' },
-            { id: 'L6', type: 'sticker', kind: 'heart', x: 1755, y: 145, size: 155, rot: 10, outline: true, name: 'สติกเกอร์ heart' },
-            { id: 'L7', type: 'hook', pill: 'รอบ 8 ปี', pillBg: '#FFE135', main: 'เจอตัวนี้เข้าไป', accent: 'วิ่งหนีแทบไม่ทัน!', x: 68, y: 944, rot: -1.5, name: 'ป้าย Hook ล่าง' }
-          ]
-        };
-      } else {
-        project = {
-          bg: { src: 'presets/f_cape.png', zoom: 1.16, x: 95, y: 24, sat: 1.24, con: 1.14, vig: 0.65 },
-          layers: [
-            { id: 'L1', type: 'text3d', text: 'MODRINTH', x: 68, y: 66, size: 150, color: '#1BD96A', rot: -2, depth: 18, name: 'MODRINTH' },
-            { id: 'L2', type: 'text3d', text: 'งงไปหมดแล้ว!!', x: 68, y: 218, size: 132, color: '#FFFFFF', rot: -2, depth: 18, name: 'งงไปหมดแล้ว!!' },
-            { id: 'L3', type: 'ring', x: 1065, y: 640, rx: 130, ry: 160, color: '#FFE135', thickness: 13, glow: 40, name: 'วงเหลืองตัวละคร' },
-            { id: 'L4', type: 'arrow', sx: 465, sy: 495, cx: 655, cy: 685, ex: 915, ey: 628, color: '#1BD96A', width: 20, name: 'ลูกศรเขียว' },
-            { id: 'L5', type: 'callout', text: 'ทิ้งเกม = ทิ้งสมอง', x: 1230, y: 455, size: 38, bg: '#1BD96A', rot: 3, name: 'ทิ้งเกม = ทิ้งสมอง' },
-            { id: 'L6', type: 'sticker', kind: 'grass', x: 1755, y: 145, size: 150, rot: -10, outline: true, name: 'สติกเกอร์ grass' },
-            { id: 'L7', type: 'hook', pill: 'NEW ERA', pillBg: '#1BD96A', main: 'รื้อฟื้นใหม่หมด', accent: 'พาคนดูมาสอนผม!', x: 68, y: 944, rot: -1.5, name: 'ป้าย Hook ล่าง' }
-          ]
-        };
-      }
-      nextId = 20;
-      selectedId = 'L3';
-      syncBgInputs();
-      loadBg(project.bg.src);
-      snapshotHistory();
-      refreshUI();
-      render();
-    }
-
-    // --- DRAWING HELPERS ---
+    // --- DRAWING ---
     function hexLum(hex) {
       const c = (hex || '#000').replace('#','');
       if (c.length < 6) return 0;
@@ -594,24 +839,19 @@
     function measureLayerBox(l) {
       if (l.type === 'text3d') {
         ctx.font = `700 ${l.size}px "LINESeedTH", sans-serif`;
-        const w = Math.max(80, ctx.measureText(l.text || ' ').width);
-        return { x: l.x, y: l.y, w, h: l.size * 1.12 };
+        return { x: l.x, y: l.y, w: Math.max(80, ctx.measureText(l.text || ' ').width), h: l.size * 1.12 };
       }
       if (l.type === 'ring') return { x: l.x - l.rx, y: l.y - l.ry, w: l.rx*2, h: l.ry*2 };
-      if (l.type === 'sticker' || l.type === 'customSticker') {
-        return { x: l.x - l.size/2, y: l.y - l.size/2, w: l.size, h: l.size };
-      }
+      if (l.type === 'sticker' || l.type === 'customSticker') return { x: l.x - l.size/2, y: l.y - l.size/2, w: l.size, h: l.size };
       if (l.type === 'callout') {
         ctx.font = `700 ${l.size}px "LINESeedTH", sans-serif`;
-        const w = ctx.measureText(l.text || ' ').width + 56;
-        return { x: l.x, y: l.y, w, h: l.size * 1.85 };
+        return { x: l.x, y: l.y, w: ctx.measureText(l.text || ' ').width + 56, h: l.size * 1.85 };
       }
       if (l.type === 'hook') {
         ctx.font = '700 32px "LINESeedTH", sans-serif';
         const pillW = l.pill ? ctx.measureText(l.pill).width + 42 : 0;
         ctx.font = '700 46px "LINESeedTH", sans-serif';
-        const w = 76 + (pillW ? pillW + 22 : 0) + ctx.measureText((l.main||'') + ' ' + (l.accent||'')).width;
-        return { x: l.x, y: l.y, w, h: 92 };
+        return { x: l.x, y: l.y, w: 76 + (pillW ? pillW + 22 : 0) + ctx.measureText((l.main||'') + ' ' + (l.accent||'')).width, h: 92 };
       }
       if (l.type === 'arrow') {
         const xs = [l.sx, l.cx, l.ex], ys = [l.sy, l.cy, l.ey];
@@ -624,83 +864,53 @@
     function drawLayer(l) {
       ctx.save();
       if (l.type === 'text3d') {
-        ctx.translate(l.x, l.y);
-        ctx.rotate((l.rot || 0) * Math.PI / 180);
+        ctx.translate(l.x, l.y); ctx.rotate((l.rot || 0) * Math.PI / 180);
         ctx.font = `700 ${l.size}px "LINESeedTH", sans-serif`;
-        ctx.textBaseline = 'top';
-        ctx.lineJoin = 'round';
+        ctx.textBaseline = 'top'; ctx.lineJoin = 'round';
         const depth = Number(l.depth || 18);
         for (let d = depth; d >= 4; d -= 2) {
           ctx.fillStyle = d > depth * 0.5 ? '#070A10' : '#111827';
-          ctx.strokeStyle = '#070A10';
-          ctx.lineWidth = Math.max(14, l.size * 0.16);
-          ctx.strokeText(l.text, 0, d);
-          ctx.fillText(l.text, 0, d);
+          ctx.strokeStyle = '#070A10'; ctx.lineWidth = Math.max(14, l.size * 0.16);
+          ctx.strokeText(l.text, 0, d); ctx.fillText(l.text, 0, d);
         }
-        ctx.shadowColor = 'rgba(0,0,0,0.75)';
-        ctx.shadowBlur = 26; ctx.shadowOffsetY = 16;
-        ctx.strokeStyle = '#0A0D14';
-        ctx.lineWidth = Math.max(12, l.size * 0.15);
+        ctx.shadowColor = 'rgba(0,0,0,0.75)'; ctx.shadowBlur = 26; ctx.shadowOffsetY = 16;
+        ctx.strokeStyle = '#0A0D14'; ctx.lineWidth = Math.max(12, l.size * 0.15);
         ctx.strokeText(l.text, 0, 0);
-        ctx.shadowColor = 'transparent';
-        ctx.fillStyle = l.color;
-        ctx.fillText(l.text, 0, 0);
-      }
-      else if (l.type === 'ring') {
-        ctx.beginPath();
-        ctx.ellipse(l.x, l.y, l.rx, l.ry, 0, 0, Math.PI * 2);
-        ctx.lineWidth = Number(l.thickness) + 9;
-        ctx.strokeStyle = 'rgba(255,255,255,0.94)';
-        ctx.shadowColor = l.color;
-        ctx.shadowBlur = Number(l.glow);
-        ctx.stroke();
-
-        ctx.beginPath();
-        ctx.ellipse(l.x, l.y, l.rx, l.ry, 0, 0, Math.PI * 2);
-        ctx.lineWidth = Number(l.thickness);
-        ctx.strokeStyle = l.color;
-        ctx.stroke();
-      }
-      else if (l.type === 'arrow') {
+        ctx.shadowColor = 'transparent'; ctx.fillStyle = l.color; ctx.fillText(l.text, 0, 0);
+      } else if (l.type === 'ring') {
+        ctx.beginPath(); ctx.ellipse(l.x, l.y, l.rx, l.ry, 0, 0, Math.PI * 2);
+        ctx.lineWidth = Number(l.thickness) + 9; ctx.strokeStyle = 'rgba(255,255,255,0.94)';
+        ctx.shadowColor = l.color; ctx.shadowBlur = Number(l.glow); ctx.stroke();
+        ctx.beginPath(); ctx.ellipse(l.x, l.y, l.rx, l.ry, 0, 0, Math.PI * 2);
+        ctx.lineWidth = Number(l.thickness); ctx.strokeStyle = l.color; ctx.stroke();
+      } else if (l.type === 'arrow') {
         const ang = Math.atan2(l.ey - l.cy, l.ex - l.cx);
         const w = Number(l.width || 20);
         ctx.lineCap = 'round'; ctx.lineJoin = 'round';
         ctx.shadowColor = 'rgba(0,0,0,0.72)'; ctx.shadowBlur = 16; ctx.shadowOffsetY = 10;
-
-        // White outer
-        ctx.beginPath();
-        ctx.moveTo(l.sx, l.sy);
+        ctx.beginPath(); ctx.moveTo(l.sx, l.sy);
         ctx.quadraticCurveTo(l.cx, l.cy, l.ex - Math.cos(ang)*16, l.ey - Math.sin(ang)*16);
         ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = w + 14; ctx.stroke();
-
         ctx.beginPath();
         ctx.moveTo(l.ex + Math.cos(ang)*10, l.ey + Math.sin(ang)*10);
         ctx.lineTo(l.ex - Math.cos(ang - 0.62)*(w*3.1), l.ey - Math.sin(ang - 0.62)*(w*3.1));
         ctx.lineTo(l.ex - Math.cos(ang + 0.62)*(w*3.1), l.ey - Math.sin(ang + 0.62)*(w*3.1));
-        ctx.closePath();
-        ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 14;
+        ctx.closePath(); ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 14;
         ctx.stroke(); ctx.fill();
-
-        // Colored inner
         ctx.shadowColor = 'transparent';
-        ctx.beginPath();
-        ctx.moveTo(l.sx, l.sy);
+        ctx.beginPath(); ctx.moveTo(l.sx, l.sy);
         ctx.quadraticCurveTo(l.cx, l.cy, l.ex - Math.cos(ang)*18, l.ey - Math.sin(ang)*18);
         ctx.strokeStyle = l.color; ctx.lineWidth = w; ctx.stroke();
-
         ctx.beginPath();
         ctx.moveTo(l.ex + Math.cos(ang)*8, l.ey + Math.sin(ang)*8);
         ctx.lineTo(l.ex - Math.cos(ang - 0.60)*(w*2.75), l.ey - Math.sin(ang - 0.60)*(w*2.75));
         ctx.lineTo(l.ex - Math.cos(ang + 0.60)*(w*2.75), l.ey - Math.sin(ang + 0.60)*(w*2.75));
-        ctx.closePath();
-        ctx.fillStyle = l.color; ctx.fill();
-      }
-      else if (l.type === 'sticker') {
+        ctx.closePath(); ctx.fillStyle = l.color; ctx.fill();
+      } else if (l.type === 'sticker') {
         const art = PIXEL_ART[l.kind];
         if (art) {
           const px = l.size / art.size;
-          ctx.translate(l.x, l.y);
-          ctx.rotate((l.rot || 0) * Math.PI / 180);
+          ctx.translate(l.x, l.y); ctx.rotate((l.rot || 0) * Math.PI / 180);
           ctx.translate(-l.size/2, -l.size/2);
           if (l.outline) {
             ctx.shadowColor = 'rgba(0,0,0,0.65)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 12;
@@ -710,39 +920,28 @@
           ctx.shadowColor = 'transparent';
           art.rects.forEach(([x,y,w,h,c]) => { ctx.fillStyle = c; ctx.fillRect(x*px, y*px, w*px, h*px); });
         }
-      }
-      else if (l.type === 'customSticker') {
+      } else if (l.type === 'customSticker') {
         const im = imgCache[l.src];
         if (im) {
-          ctx.translate(l.x, l.y);
-          ctx.rotate((l.rot || 0) * Math.PI / 180);
+          ctx.translate(l.x, l.y); ctx.rotate((l.rot || 0) * Math.PI / 180);
           const ratio = im.width / im.height;
           const w = ratio >= 1 ? l.size : l.size * ratio;
           const h = ratio >= 1 ? l.size / ratio : l.size;
-          if (l.outline) {
-            ctx.filter = 'drop-shadow(6px 0 0 #FFF) drop-shadow(-6px 0 0 #FFF) drop-shadow(0 6px 0 #FFF) drop-shadow(0 -6px 0 #FFF) drop-shadow(0 14px 20px rgba(0,0,0,0.65))';
-          }
+          if (l.outline) ctx.filter = 'drop-shadow(6px 0 0 #FFF) drop-shadow(-6px 0 0 #FFF) drop-shadow(0 6px 0 #FFF) drop-shadow(0 -6px 0 #FFF) drop-shadow(0 14px 20px rgba(0,0,0,0.65))';
           ctx.drawImage(im, -w/2, -h/2, w, h);
         }
-      }
-      else if (l.type === 'callout') {
+      } else if (l.type === 'callout') {
         ctx.font = `700 ${l.size}px "LINESeedTH", sans-serif`;
-        const tw = ctx.measureText(l.text || ' ').width;
-        const pw = tw + 56, ph = l.size * 1.85;
-        ctx.translate(l.x, l.y);
-        ctx.rotate((l.rot || 0) * Math.PI / 180);
+        const tw = ctx.measureText(l.text || ' ').width, pw = tw + 56, ph = l.size * 1.85;
+        ctx.translate(l.x, l.y); ctx.rotate((l.rot || 0) * Math.PI / 180);
         ctx.shadowColor = 'rgba(0,0,0,0.65)'; ctx.shadowBlur = 24; ctx.shadowOffsetY = 12;
-        roundRect(0, 0, pw, ph, 16);
-        ctx.fillStyle = l.bg; ctx.fill();
+        roundRect(0, 0, pw, ph, 16); ctx.fillStyle = l.bg; ctx.fill();
         ctx.lineWidth = 5; ctx.strokeStyle = '#FFFFFF'; ctx.stroke();
         ctx.shadowColor = 'transparent';
         ctx.fillStyle = hexLum(l.bg) > 0.62 ? '#0B0F17' : '#FFFFFF';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(l.text, 28, ph / 2 + 2);
-      }
-      else if (l.type === 'hook') {
-        ctx.translate(l.x, l.y);
-        ctx.rotate((l.rot || 0) * Math.PI / 180);
+        ctx.textBaseline = 'middle'; ctx.fillText(l.text, 28, ph / 2 + 2);
+      } else if (l.type === 'hook') {
+        ctx.translate(l.x, l.y); ctx.rotate((l.rot || 0) * Math.PI / 180);
         ctx.font = '700 32px "LINESeedTH", sans-serif';
         const pillW = l.pill ? ctx.measureText(l.pill).width + 42 : 0;
         ctx.font = '700 46px "LINESeedTH", sans-serif';
@@ -750,18 +949,15 @@
         const accW = ctx.measureText(l.accent||'').width;
         const totalW = 76 + (pillW ? pillW + 22 : 0) + mainW + accW;
         ctx.shadowColor = 'rgba(0,0,0,0.75)'; ctx.shadowBlur = 32; ctx.shadowOffsetY = 14;
-        roundRect(0, 0, totalW, 92, 22);
-        ctx.fillStyle = '#0D1321'; ctx.fill();
+        roundRect(0, 0, totalW, 92, 22); ctx.fillStyle = '#0D1321'; ctx.fill();
         ctx.lineWidth = 6; ctx.strokeStyle = '#FFFFFF'; ctx.stroke();
         ctx.shadowColor = 'transparent';
         let cx = 36;
         if (pillW) {
-          roundRect(cx, 18, pillW, 56, 12);
-          ctx.fillStyle = l.pillBg; ctx.fill();
+          roundRect(cx, 18, pillW, 56, 12); ctx.fillStyle = l.pillBg; ctx.fill();
           ctx.font = '700 32px "LINESeedTH", sans-serif';
           ctx.fillStyle = hexLum(l.pillBg) > 0.62 ? '#090D16' : '#FFFFFF';
-          ctx.textBaseline = 'middle';
-          ctx.fillText(l.pill, cx + 21, 47);
+          ctx.textBaseline = 'middle'; ctx.fillText(l.pill, cx + 21, 47);
           cx += pillW + 22;
         }
         ctx.font = '700 46px "LINESeedTH", sans-serif';
@@ -776,49 +972,37 @@
     function drawSelectionGizmo(l) {
       ctx.save();
       if (l.type === 'arrow') {
-        // Draw 3 interactive control dots: start, bend, tip
-        ctx.strokeStyle = 'rgba(255,225,53,0.7)';
-        ctx.setLineDash([8, 8]); ctx.lineWidth = 3;
+        ctx.strokeStyle = 'rgba(255,225,53,0.7)'; ctx.setLineDash([8, 8]); ctx.lineWidth = 3;
         ctx.beginPath(); ctx.moveTo(l.sx, l.sy); ctx.lineTo(l.cx, l.cy); ctx.lineTo(l.ex, l.ey); ctx.stroke();
         ctx.setLineDash([]);
         [[l.sx, l.sy, '#38BDF8'], [l.cx, l.cy, '#FFE135'], [l.ex, l.ey, '#1BD96A']].forEach(([x,y,c]) => {
           ctx.beginPath(); ctx.arc(x, y, 16, 0, Math.PI*2);
-          ctx.fillStyle = c; ctx.fill();
-          ctx.lineWidth = 4; ctx.strokeStyle = '#090D16'; ctx.stroke();
+          ctx.fillStyle = c; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = '#090D16'; ctx.stroke();
         });
       } else {
         const b = measureLayerBox(l);
-        ctx.strokeStyle = '#FFE135';
-        ctx.lineWidth = 3;
-        ctx.setLineDash([10, 8]);
+        ctx.strokeStyle = '#FFE135'; ctx.lineWidth = 3; ctx.setLineDash([10, 8]);
         ctx.strokeRect(b.x - 8, b.y - 8, b.w + 16, b.h + 16);
         ctx.setLineDash([]);
-        // Bottom-right resize handle
-        ctx.beginPath();
-        ctx.arc(b.x + b.w + 8, b.y + b.h + 8, 13, 0, Math.PI*2);
-        ctx.fillStyle = '#FFE135'; ctx.fill();
-        ctx.lineWidth = 3; ctx.strokeStyle = '#090D16'; ctx.stroke();
+        ctx.beginPath(); ctx.arc(b.x + b.w + 8, b.y + b.h + 8, 13, 0, Math.PI*2);
+        ctx.fillStyle = '#FFE135'; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = '#090D16'; ctx.stroke();
       }
       ctx.restore();
     }
 
     function render(forExport = false) {
       ctx.clearRect(0, 0, 1920, 1080);
-      // Background
       if (bgImg) {
         ctx.save();
         ctx.filter = `contrast(${project.bg.con}) saturate(${project.bg.sat}) brightness(1.03)`;
         const baseScale = Math.max(1920 / bgImg.width, 1080 / bgImg.height);
         const w = bgImg.width * baseScale * project.bg.zoom;
         const h = bgImg.height * baseScale * project.bg.zoom;
-        const x = (1920 - w)/2 + Number(project.bg.x);
-        const y = (1080 - h)/2 + Number(project.bg.y) - 20;
-        ctx.drawImage(bgImg, x, y, w, h);
+        ctx.drawImage(bgImg, (1920 - w)/2 + Number(project.bg.x), (1080 - h)/2 + Number(project.bg.y) - 20, w, h);
         ctx.restore();
       } else {
         ctx.fillStyle = '#0F172A'; ctx.fillRect(0, 0, 1920, 1080);
       }
-      // Vignette
       const v = Number(project.bg.vig);
       if (v > 0) {
         const gL = ctx.createLinearGradient(0, 0, 1250, 0);
@@ -831,16 +1015,14 @@
         gB.addColorStop(1, `rgba(5,8,15,${0.95*v})`);
         ctx.fillStyle = gB; ctx.fillRect(0, 0, 1920, 1080);
       }
-      // Layers
       project.layers.forEach(drawLayer);
-      // Selection gizmo
       if (!forExport) {
         const sel = getSelected();
         if (sel) drawSelectionGizmo(sel);
       }
     }
 
-    // --- INSPECTOR & LAYER LIST UI ---
+    // --- INSPECTOR & LAYERS ---
     function refreshUI() {
       document.getElementById('layerCount').textContent = project.layers.length;
       const list = document.getElementById('layerList');
@@ -932,7 +1114,7 @@
       render();
     };
 
-    // --- CANVAS MOUSE INTERACTION (Select, Drag, Resize, Arrow 3-Point Bend) ---
+    // --- MOUSE INTERACTION ---
     let drag = null;
     function canvasPt(e) {
       const r = cv.getBoundingClientRect();
@@ -941,7 +1123,6 @@
     cv.addEventListener('mousedown', e => {
       const p = canvasPt(e);
       const sel = getSelected();
-      // 1. Check handles of currently selected layer first
       if (sel) {
         if (sel.type === 'arrow') {
           if (Math.hypot(p.x - sel.sx, p.y - sel.sy) < 28) { drag = { mode: 'arr-s', l: sel }; return; }
@@ -955,15 +1136,13 @@
           }
         }
       }
-      // 2. Hit-test layers top-to-bottom
       for (let i = project.layers.length - 1; i >= 0; i--) {
         const l = project.layers[i];
         const b = measureLayerBox(l);
         if (p.x >= b.x - 12 && p.x <= b.x + b.w + 12 && p.y >= b.y - 12 && p.y <= b.y + b.h + 12) {
           selectedId = l.id;
           drag = { mode: 'move', l, startX: p.x, startY: p.y, orig: JSON.parse(JSON.stringify(l)) };
-          refreshUI(); render();
-          return;
+          refreshUI(); render(); return;
         }
       }
       selectedId = null; refreshUI(); render();
@@ -971,8 +1150,7 @@
 
     window.addEventListener('mousemove', e => {
       if (!drag) return;
-      const p = canvasPt(e);
-      const l = drag.l;
+      const p = canvasPt(e), l = drag.l;
       if (drag.mode === 'arr-s') { l.sx = Math.round(p.x); l.sy = Math.round(p.y); }
       else if (drag.mode === 'arr-c') { l.cx = Math.round(p.x); l.cy = Math.round(p.y); }
       else if (drag.mode === 'arr-e') { l.ex = Math.round(p.x); l.ey = Math.round(p.y); }
@@ -982,9 +1160,7 @@
           l.sx = drag.orig.sx + dx; l.sy = drag.orig.sy + dy;
           l.cx = drag.orig.cx + dx; l.cy = drag.orig.cy + dy;
           l.ex = drag.orig.ex + dx; l.ey = drag.orig.ey + dy;
-        } else {
-          l.x = drag.orig.x + dx; l.y = drag.orig.y + dy;
-        }
+        } else { l.x = drag.orig.x + dx; l.y = drag.orig.y + dy; }
       } else if (drag.mode === 'resize') {
         const dx = p.x - drag.startX, dy = p.y - drag.startY;
         if (l.type === 'ring') {
@@ -1008,7 +1184,7 @@
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') { e.preventDefault(); redo(); }
     });
 
-    // --- BG CONTROLS & FILE UPLOADS ---
+    // --- BG CONTROLS & UPLOADS ---
     function syncBgInputs() {
       document.getElementById('bgZoom').value = project.bg.zoom;
       document.getElementById('lblZoom').textContent = Number(project.bg.zoom).toFixed(2);
@@ -1026,10 +1202,18 @@
       });
     });
 
+    function onUserBgUploaded(dataUrl) {
+      project.bg.src = dataUrl;
+      // Auto-check "keep current background" so user can click through all 15 presets on their own image!
+      document.getElementById('keepBgCheck').checked = true;
+      loadBg(dataUrl);
+      snapshotHistory();
+    }
+
     document.getElementById('bgFile').addEventListener('change', e => {
       const f = e.target.files[0]; if (!f) return;
       const r = new FileReader();
-      r.onload = ev => { project.bg.src = ev.target.result; loadBg(project.bg.src); snapshotHistory(); };
+      r.onload = ev => onUserBgUploaded(ev.target.result);
       r.readAsDataURL(f);
     });
     document.getElementById('customStickerFile').addEventListener('change', e => {
@@ -1052,7 +1236,7 @@
       const f = e.dataTransfer.files[0];
       if (f && f.type.startsWith('image/')) {
         const r = new FileReader();
-        r.onload = ev => { project.bg.src = ev.target.result; loadBg(project.bg.src); snapshotHistory(); };
+        r.onload = ev => onUserBgUploaded(ev.target.result);
         r.readAsDataURL(f);
       }
     });
@@ -1060,7 +1244,7 @@
     function exportPNG() {
       render(true);
       const a = document.createElement('a');
-      a.download = `mc_cover_v2_${Date.now()}.png`;
+      a.download = `mc_cover_${activePresetId}_${Date.now()}.png`;
       a.href = cv.toDataURL('image/png');
       a.click();
       render(false);
@@ -1087,7 +1271,10 @@
       r.readAsText(f);
     });
 
-    document.fonts.ready.then(() => loadPreset('comeback'));
+    document.fonts.ready.then(() => {
+      renderPresetCards();
+      applyPresetById('comeback8y');
+    });
   </script>
 </body>
 </html>
