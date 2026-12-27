@@ -201,6 +201,32 @@
       font-size: 13.5px;
       padding: 8px 15px;
     }
+    .btn-green {
+      background: linear-gradient(135deg, #1BD96A, #10B981);
+      color: #042111;
+      border: none;
+      font-size: 13px;
+      padding: 8px 13px;
+    }
+    .btn-green:hover { filter: brightness(1.07); }
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0F172A;
+      color: #FFE135;
+      border: 1px solid rgba(255,225,53,0.45);
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.65);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 999;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
     .asset-tile {
       display: flex;
       flex-direction: column;
@@ -301,15 +327,18 @@
   <header>
     <div class="brand">
       <span>MC Viral Cover Studio</span>
-      <span class="pill-v2">v2.1 · 15 คลังพรีเซ็ตแยกหมวดหมู่</span>
+      <span class="pill-v2">v2.2 · Import + 15 พรีเซ็ต + รีเซ็ต</span>
     </div>
     <div class="top-actions">
-      <button class="btn" onclick="undo()" title="Ctrl+Z">↩ ย้อนกลับ</button>
-      <button class="btn" onclick="redo()" title="Ctrl+Y">↪ ทำซ้ำ</button>
-      <button class="btn" onclick="saveProjectJSON()">💾 บันทึก JSON</button>
-      <button class="btn" onclick="document.getElementById('loadJson').click()">📂 โหลด JSON</button>
+      <button class="btn btn-green" onclick="document.getElementById('bgFile').click()" title="นำเข้าภาพเกมเปล่ามาทำปก (หรือกด Ctrl+V วางได้เลย)">🖼️ อิมพอร์ตรูปปก</button>
+      <button class="btn" onclick="resetCurrentPreset()" title="รีเซ็ตเลย์เอาต์กลับเป็นค่าเริ่มต้นของพรีเซ็ตนี้">🔄 รีเซ็ตพรีเซ็ต</button>
+      <button class="btn" onclick="resetBg()" title="รีเซ็ตซูม/ตำแหน่ง/สีของรูปพื้นหลัง">↩ รีเซ็ตฉาก</button>
+      <button class="btn" onclick="undo()" title="Ctrl+Z">↶ ย้อนกลับ</button>
+      <button class="btn" onclick="redo()" title="Ctrl+Y">↷ ทำซ้ำ</button>
+      <button class="btn" onclick="saveProjectJSON()">💾 JSON</button>
+      <button class="btn" onclick="document.getElementById('loadJson').click()">📂 โหลด</button>
       <input id="loadJson" type="file" accept=".json" style="display:none" />
-      <button class="btn btn-primary" onclick="exportPNG()">⬇ Export 1920×1080 PNG</button>
+      <button class="btn btn-primary" onclick="exportPNG()">⬇ Export PNG</button>
     </div>
   </header>
 
@@ -325,6 +354,9 @@
 
     <!-- TAB 0: CATEGORIZED PRESET LIBRARY (15 PRESETS) -->
     <div id="tab-presets" class="tab-pane" style="display:flex;flex-direction:column;gap:9px;">
+      <label class="drop-zone" for="bgFile">
+        🖼️ <b>อิมพอร์ตรูปเกมเปล่าที่นี่</b> (คลิก / ลากวาง / กด <b>Ctrl+V</b>)
+      </label>
       <label class="keep-bg-toggle">
         <input id="keepBgCheck" type="checkbox" />
         <span>คงรูปฉากหลังเดิมไว้ (เปลี่ยนเฉพาะเลย์เอาต์)</span>
@@ -435,6 +467,10 @@
           <label>ความมืดขอบ (Vignette)</label>
           <input id="bgVig" type="range" min="0" max="1" step="0.05" value="0.65" />
         </div>
+        <div class="grid-2" style="margin-top:4px;">
+          <button class="btn" onclick="autoCropHud()">✨ ซูมตัด HUD</button>
+          <button class="btn" onclick="resetBg()">🔄 รีเซ็ตฉากหลัง</button>
+        </div>
       </div>
     </div>
   </aside>
@@ -445,10 +481,10 @@
       <canvas id="cv" width="1920" height="1080"></canvas>
     </div>
     <div class="hint">
-      <span>🖱️ <b>คลิกพรีเซ็ตทางซ้าย</b> เพื่อเปลี่ยนสไตล์ทันที</span>
+      <span>🖼️ <b>อิมพอร์ตรูป / ลากวาง / Ctrl+V</b> ใส่รูปเกมเปล่าได้ทันที</span>
       <span>• <b>ลากย้าย/ย่อขยาย</b> ได้ทุกชิ้น</span>
       <span>• ลูกศรดัดได้ <b>3 จุด</b></span>
-      <span>• กด <b>Delete</b> ลบชิ้นที่เลือก</span>
+      <span>• กด <b>Delete</b> ลบ</span>
     </div>
   </main>
 
@@ -458,6 +494,7 @@
       <div class="card-title">
         <span id="inspTitle">คุณสมบัติชิ้นที่เลือก</span>
         <div style="display:flex;gap:4px;">
+          <button class="mini-btn" onclick="resetSelectedLayer()" title="รีเซ็ตขนาด/องศาชิ้นนี้">🔄</button>
           <button class="mini-btn" onclick="duplicateSelected()" title="คัดลอก">📋</button>
           <button class="mini-btn" onclick="deleteSelected()" title="ลบ" style="color:#FF6B63;">🗑</button>
         </div>
@@ -476,7 +513,16 @@
     </div>
   </aside>
 
+  <div id="toast" class="toast"></div>
   <script>
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+    }
     const cv = document.getElementById('cv');
     const ctx = cv.getContext('2d');
 
@@ -821,6 +867,52 @@
       if (!confirm('ล้างองค์ประกอบทั้งหมดบนภาพใช่ไหม?')) return;
       project.layers = []; selectedId = null;
       snapshotHistory(); refreshUI(); render();
+      showToast('🧹 ล้างองค์ประกอบทั้งหมดแล้ว');
+    }
+    function resetCurrentPreset() {
+      const p = PRESET_LIBRARY.find(x => x.id === activePresetId) || PRESET_LIBRARY[0];
+      const keepBg = document.getElementById('keepBgCheck').checked;
+      const prevBg = JSON.parse(JSON.stringify(project.bg));
+      project = {
+        bg: keepBg ? prevBg : JSON.parse(JSON.stringify(p.bg)),
+        layers: JSON.parse(JSON.stringify(p.layers))
+      };
+      selectedId = 'L3';
+      syncBgInputs();
+      if (!keepBg) loadBg(project.bg.src);
+      snapshotHistory(); refreshUI(); render();
+      showToast('🔄 รีเซ็ตพรีเซ็ต "' + p.title + '" แล้ว');
+    }
+    function resetBg() {
+      project.bg.zoom = 1.0;
+      project.bg.x = 0;
+      project.bg.y = 0;
+      project.bg.sat = 1.0;
+      project.bg.con = 1.0;
+      project.bg.vig = 0.65;
+      syncBgInputs(); snapshotHistory(); render();
+      showToast('↩ รีเซ็ตตำแหน่งและสีฉากหลังแล้ว (1.00x)');
+    }
+    function autoCropHud() {
+      project.bg.zoom = 1.16;
+      project.bg.x = 0;
+      project.bg.y = 24;
+      project.bg.sat = 1.24;
+      project.bg.con = 1.14;
+      syncBgInputs(); snapshotHistory(); render();
+      showToast('✨ ซูมตัด HUD อัตโนมัติ (1.16x) เรียบร้อย!');
+    }
+    function resetSelectedLayer() {
+      const sel = getSelected();
+      if (!sel) { showToast('กรุณาคลิกเลือกชิ้นส่วนบนภาพก่อนครับ'); return; }
+      if (sel.type === 'text3d') { sel.rot = -2.5; sel.depth = 18; sel.size = 136; }
+      else if (sel.type === 'ring') { sel.rx = 115; sel.ry = 115; sel.thickness = 13; sel.glow = 40; }
+      else if (sel.type === 'arrow') { sel.sx = 480; sel.sy = 495; sel.cx = 680; sel.cy = 675; sel.ex = 875; sel.ey = 626; sel.width = 20; }
+      else if (sel.type === 'sticker' || sel.type === 'customSticker') { sel.rot = 0; sel.size = 165; sel.outline = true; }
+      else if (sel.type === 'callout') { sel.rot = 0; sel.size = 38; }
+      else if (sel.type === 'hook') { sel.rot = -1.5; sel.x = 68; sel.y = 944; }
+      snapshotHistory(); refreshUI(); render();
+      showToast('🔄 รีเซ็ตชิ้นที่เลือกเรียบร้อย!');
     }
 
     // --- DRAWING ---
@@ -1204,11 +1296,33 @@
 
     function onUserBgUploaded(dataUrl) {
       project.bg.src = dataUrl;
+      project.bg.zoom = 1.16;
+      project.bg.x = 0;
+      project.bg.y = 24;
+      syncBgInputs();
       // Auto-check "keep current background" so user can click through all 15 presets on their own image!
       document.getElementById('keepBgCheck').checked = true;
       loadBg(dataUrl);
       snapshotHistory();
+      showToast('🖼️ นำเข้ารูปปกแล้ว! กดเลือกพรีเซ็ตทั้ง 15 แบบได้เลย');
     }
+
+    // Support Ctrl+V paste image directly from clipboard (e.g. Win+Shift+S screenshot)
+    window.addEventListener('paste', e => {
+      const items = (e.clipboardData || e.originalEvent?.clipboardData)?.items || [];
+      for (const it of items) {
+        if (it.type && it.type.startsWith('image/')) {
+          const f = it.getAsFile();
+          if (f) {
+            const r = new FileReader();
+            r.onload = ev => onUserBgUploaded(ev.target.result);
+            r.readAsDataURL(f);
+            e.preventDefault();
+            break;
+          }
+        }
+      }
+    });
 
     document.getElementById('bgFile').addEventListener('change', e => {
       const f = e.target.files[0]; if (!f) return;
